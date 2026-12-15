@@ -1,0 +1,2299 @@
+{
+  "source": "medicine strip dataset (Amir Br, Kaggle, MIT licence)",
+  "source_url": "https://www.kaggle.com/datasets/amirbr/medicine-strip-dataset",
+  "note": "Real smartphone photos of medicine packaging, one folder per medicine class. Near-duplicates removed by perceptual hash. Simulated counterfeits are generated separately and labelled.",
+  "products": [
+    {
+      "product_id": "r-pregabalin",
+      "name": "(r)-pregabalin",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/(r)-pregabalin/images.jpeg",
+          "phash": "1111100010100100110011111100111110000001001110100010110100110000",
+          "width": 449,
+          "height": 445,
+          "sha256": "6704bca9b1021aa85cf27d0f21e22f8c6a13ff967fe7bec1977eff361464d3b0"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/(r)-pregabalin/images1.jpeg",
+          "phash": "1001111010011110011010110111001011001100100011010011001001000001",
+          "width": 402,
+          "height": 497,
+          "sha256": "d4ce1df6c634f0afb54417b41b22640008b1436f98801fca255d6c9c8f58ea2e"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/(r)-pregabalin/images2.jpeg",
+          "phash": "1011101110011111110001000110100010011000011000110011100010011100",
+          "width": 447,
+          "height": 447,
+          "sha256": "6aff49205e7f26a042cefc8ce27845f8ccb1267e79dd10540d7eb620b99f549c"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/(r)-pregabalin/images3.jpeg",
+          "phash": "1011101111000100110001000001101101101011001000010111100111010010",
+          "width": 549,
+          "height": 364,
+          "sha256": "1bc5235fd0c6d34b142b999a9d88e3f741a10710a826c089eb4f3e330752951b"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/(r)-pregabalin/images4.jpeg",
+          "phash": "1011111101100100110000001001001100111101001011010011011011000010",
+          "width": 447,
+          "height": 447,
+          "sha256": "63fc9fb25f792efe0ac61aa722f0ee5e359b74d081a465d9fe45280760f2e4cf"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/(r)-pregabalin/images5.jpeg",
+          "phash": "1011111111001000110000000001011011001000011010010011111111000110",
+          "width": 447,
+          "height": 447,
+          "sha256": "521ce11cf4b2ef0e151e106d2c2edd350c65635051b8a57517befede390a4947"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/(r)-pregabalin/pregabalin-nervigesic-capsules-75mg-10x15-capsules-strip-pack-783.jpg",
+          "phash": "1011100010111001110001110000001111100111011000000011001101101100",
+          "width": 468,
+          "height": 500,
+          "sha256": "a59ebeb67b8bc98cb82fef044f6dd0d01169cdc6039fbb843ff29eb2178f40f3"
+        }
+      ],
+      "split": "validation"
+    },
+    {
+      "product_id": "acetaminophen",
+      "name": "acetaminophen",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/acetaminophen/MALIDENS-650MG-TABLET-.jpeg",
+          "phash": "1010000110000011011111000110011010001010001101011101011101101010",
+          "width": 842,
+          "height": 562,
+          "sha256": "2dcf34552c28775226d6b1c9a0e42d844a3ff17bf26dbaf10b41bbcb7cd0ce63"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/acetaminophen/images.jpeg",
+          "phash": "1011111110010001110000000110101010000101100100010011101110101101",
+          "width": 447,
+          "height": 447,
+          "sha256": "b3787f39e8af54237f94e96afbd768aec22b2d45e84f1728658a9a20fb734652"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/acetaminophen/images2.jpeg",
+          "phash": "1011100110010111011111001100000011000100011011001001001000111011",
+          "width": 576,
+          "height": 390,
+          "sha256": "e65aca18759e69aa29eb62f781f729138a6cf91e4b45375f24d17c3080e2f806"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/acetaminophen/images3.jpeg",
+          "phash": "1101010010011111011000111110000010011110000111110110000011010000",
+          "width": 516,
+          "height": 387,
+          "sha256": "9ccd400692b2719a2e46ad51dfc58d05bc64dc7e6a888d8bc97664e9224f38c2"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/acetaminophen/img-20241218-wa0104.jpg",
+          "phash": "1101101010001110101101010111000011100000110010100101101010011100",
+          "width": 1600,
+          "height": 1600,
+          "sha256": "7b98f4e0347b9d1a18183e439bb9b166d3c84be05846d6c18ab9f61fab356d41"
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "product_id": "alendronate",
+      "name": "alendronate",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/alendronate/70mg-alendrone-alendronate-sodium-tablets.jpeg",
+          "phash": "1111101001101010100101111000010110110000001110111000010000110011",
+          "width": 1600,
+          "height": 1155,
+          "sha256": "2ac08d3d6cf2c689782879cb500acf5fe945364ceea8fdac7648a2215ef4bc9d"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/alendronate/images.jpeg",
+          "phash": "1110001110001100101110011110001110000110100110001001100100011101",
+          "width": 610,
+          "height": 327,
+          "sha256": "50a5fb3dc8413dbf388b5df14ef3765d82a64c9d36c6f94df8749e95cee4acb4"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/alendronate/images2.jpeg",
+          "phash": "1011011001000001110000010011111000111110110000011100001010101111",
+          "width": 516,
+          "height": 387,
+          "sha256": "b3d1ad90cb88e27dd213d5b246c3af6d3c390be99df5b25c9e436c0792511ec6"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/alendronate/images3.jpeg",
+          "phash": "1011111011001000110000010011011000111110110000010100111000101101",
+          "width": 259,
+          "height": 194,
+          "sha256": "03c468e288005a32fcdbb07f7a39a57426c693502d48e6f05a738dac7acef9dc"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/alendronate/images4.jpeg",
+          "phash": "1010101100010100110100000100111110101010101100001011110111100010",
+          "width": 467,
+          "height": 428,
+          "sha256": "cbfc8e60b50f522ed66707aee34b55ffcf592a4c1c0a023ed4f874d9ccacadb4"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/alendronate/images5.jpeg",
+          "phash": "1010101100101011100101011101010111000100011000100100101100011011",
+          "width": 320,
+          "height": 391,
+          "sha256": "c5ea0bc3b1788c775019c09ae7a7eb008ce65e4c2cdb3504aea461f828bf25ad"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/alendronate/images6.jpeg",
+          "phash": "1110001101011010101101111010110111001000010000111000110010110000",
+          "width": 447,
+          "height": 447,
+          "sha256": "51c0d8249f1336c6b30f62c98e5eff17568f5f3b0b4014011a779c83a7ef6a88"
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "product_id": "amlodipine",
+      "name": "amlodipine",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/amlodipine/8A1E117EAE9441E-amlod 5.webp",
+          "phash": "1011111111001001100111010111000011010000100001110111000010110000",
+          "width": 220,
+          "height": 220,
+          "sha256": "3e08a622ad49f610efb3a6027f1033ad891d10e9a11345a6722b2435bfb16afc"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/amlodipine/images.jpeg",
+          "phash": "1000001010000000101111011010111111010011010101010111100011001010",
+          "width": 386,
+          "height": 518,
+          "sha256": "06131941073e5f6366c9ea4a3e19bdf3346d9c3d670ade734f6dd244469e150e"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/amlodipine/images.png",
+          "phash": "1011110010011110110000011110000111000010001111000010111010001011",
+          "width": 554,
+          "height": 554,
+          "sha256": "30812355d88b74f6db9f6e06f7b26185057f9e4cede3d1880ee4eb411032c8ef"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/amlodipine/images1.jpeg",
+          "phash": "1001010011101000100011111111000000011110111000100001110100110011",
+          "width": 568,
+          "height": 352,
+          "sha256": "4b26938f4c648abe593dc0283a88f79eb9bc2af867cc70566348baf69872329c"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/amlodipine/images2.jpeg",
+          "phash": "1010101101101000110100001001011110110100011011100110101111000000",
+          "width": 447,
+          "height": 447,
+          "sha256": "0c3b2ed2901e419c5cdb5abbe375937a69b122ff485ace2ae67231611838ffa2"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/amlodipine/images3.jpeg",
+          "phash": "1101010111100001110011010111010010101101110010001011010010100000",
+          "width": 407,
+          "height": 491,
+          "sha256": "9f1b78d9ecb526c1decee52f42f324fafafbfb2959b2b278ff0dae3b8d30b901"
+        }
+      ],
+      "split": "validation"
+    },
+    {
+      "product_id": "bupropion-hydrochloride",
+      "name": "bupropion hydrochloride",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/bupropion hydrochloride/images.jpeg",
+          "phash": "1010110101111001011010000011111101011010110000100010110101100000",
+          "width": 316,
+          "height": 632,
+          "sha256": "333b8128019c3a064abfee9bd73dc62b2d693447b28ad570138bd06d82ad4ec2"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/bupropion hydrochloride/images1.jpeg",
+          "phash": "1011000101100110110011010011001011011011100110001100110000110010",
+          "width": 447,
+          "height": 447,
+          "sha256": "185fcb326240b466dacb325fe79b0afdf3cd0837fa2f94cfdb209d6468d79665"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/bupropion hydrochloride/images2.jpeg",
+          "phash": "1010110101101101110100000111001000101110111000001100001001101101",
+          "width": 316,
+          "height": 632,
+          "sha256": "1f370645ee11d3895abb4b2d5d1088ae1d1a34f78e51ff13f1d7fa2cc30a15c0"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/bupropion hydrochloride/images3.jpeg",
+          "phash": "1110010101100111100011100010011010011010001001001001101110010011",
+          "width": 447,
+          "height": 447,
+          "sha256": "3c650e84d6ac3f8772225e8686147c1fd15b5471722dd0eb34b9fd01920a1bf0"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/bupropion hydrochloride/images4.jpeg",
+          "phash": "1011000001100100110011011101101110010010100100101100110110011001",
+          "width": 447,
+          "height": 447,
+          "sha256": "31247de8a753e25ab2d27c2c1072dd78f2ecc49d90753e0d6590e14763e0fef5"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "carboplatin",
+      "name": "carboplatin",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/carboplatin/images.jpeg",
+          "phash": "1111100100110001100100101000011011000110110011100110110110010010",
+          "width": 516,
+          "height": 387,
+          "sha256": "95c26876a4a9561d66b4cab154f5ddbfd54e51c5987c04af511608e7ba938586"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/carboplatin/images1.jpeg",
+          "phash": "1011101010000101000110010010011110101111010110001110010100101010",
+          "width": 516,
+          "height": 387,
+          "sha256": "c6ec5f107b61a64215139aa8d40e86cb90ea54d18d57f263a01568130b8c0c10"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/carboplatin/images2.jpeg",
+          "phash": "1010111111010000111000000011111010011100011000111101000000001111",
+          "width": 387,
+          "height": 516,
+          "sha256": "bf632d30a1411b3a1af76c03bc65165b0ed7770a94b5ef66e0596b6f9da2bc3a"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/carboplatin/images3.jpeg",
+          "phash": "1110101111001001110001001011000111000010011101101000110001101100",
+          "width": 465,
+          "height": 430,
+          "sha256": "abbfbf281cd97642c096d90f7b11694dfde42178487bc3cbf8d3ccc9436aa4ee"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/carboplatin/whatsapp-image-2025-05-28-at-11-01-10-am-1-500x500.webp",
+          "phash": "1110110010010011100110100110110011100101000100101100001101101100",
+          "width": 418,
+          "height": 500,
+          "sha256": "08f61efdfe6b799e6d535cf2f82d4a93177a8927478cb9375c61ba1e71bf07cf"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "carvedilol",
+      "name": "carvedilol",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/carvedilol/91iwPR2Gn4L._AC_UF1000,1000_QL80_.jpg",
+          "phash": "1010111101101110011001100010010011101111111000000101000011010000",
+          "width": 1000,
+          "height": 850,
+          "sha256": "1dcf022f06dd21a1f34d17f255fb2ded9c093457e5fc44a07ab82e55b161e6c7"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/carvedilol/images.jpeg",
+          "phash": "1110010001100110100110111001100110011001110011010011000001100110",
+          "width": 576,
+          "height": 303,
+          "sha256": "317075df8193743d1fafcfe25f9192247684004843816c17c7676645683f9bcd"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/carvedilol/images2.jpeg",
+          "phash": "1110101001100100100001011001111110000001100110111001000110011011",
+          "width": 250,
+          "height": 176,
+          "sha256": "4cf6341d408c8092e095254527b116aa5d969cdbd2a1cd6c4258337112263482"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/carvedilol/images3.jpeg",
+          "phash": "1110100011000101100111100011101011000101011010101001001110010010",
+          "width": 447,
+          "height": 447,
+          "sha256": "f1bd5e71f9b502e487cbb9ba7cbc7235b3eae48a8db12a44076223dff4daf444"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/carvedilol/images4.jpeg",
+          "phash": "1111101010100101100001010101100001101110101001000111101010100001",
+          "width": 225,
+          "height": 225,
+          "sha256": "46185ccc8f23df3a38a7ef6170803f2a7822eef533fe81889e8eb748348ce498"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/carvedilol/images5.jpeg",
+          "phash": "1011111101101010110001001011000111100000100101111101000110000100",
+          "width": 554,
+          "height": 554,
+          "sha256": "313e31732cf91ee827745b5225a50cc2c832a1aeaadc7fe8a19c26243d3d9ad8"
+        }
+      ],
+      "split": "validation"
+    },
+    {
+      "product_id": "celestone",
+      "name": "celestone",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/celestone/betamethasone-tablets-0-5mg-500x500.webp",
+          "phash": "1011101010000100011011111100110110010001011110101001000011000101",
+          "width": 500,
+          "height": 344,
+          "sha256": "56c31c569da9932f30fc6337222e88073feb04c70fac3b346b988f09dcb17cf3"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/celestone/images.jpeg",
+          "phash": "1011111110110101101001000011110000011101110010011000000000101101",
+          "width": 377,
+          "height": 530,
+          "sha256": "d18d087fb65c14caf9196e741cbe86a12b83a01cd1958238663966c742600ee8"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/celestone/images2.jpeg",
+          "phash": "1010111110000000111010100111101001001110010110101101000001111000",
+          "width": 414,
+          "height": 483,
+          "sha256": "93fe754b410af29ae106f7a664ad007c86775ce5ba39cbd879c6399f4ae567a9"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/celestone/images3.jpeg",
+          "phash": "1011110111100100100100111100001011000000011011101111000010010011",
+          "width": 396,
+          "height": 505,
+          "sha256": "10669aa3e6c7eb38fe76d6b89061304f5f63f3599203c93db7c962710affb94b"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/celestone/images4.jpeg",
+          "phash": "1011110101001011100100101100001111010010100101001001011110010010",
+          "width": 225,
+          "height": 225,
+          "sha256": "94545bd7271b39d19db997c85395528639564338158fbbd1f09071bea240ba64"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/celestone/images5.jpeg",
+          "phash": "1011010010010011110000110011000011001011110011001100111100101100",
+          "width": 600,
+          "height": 488,
+          "sha256": "a6dc171fb708ca3abdd1e03718e4b66e25a43d98f5fb3b2067b4a8d5f6fa8bb3"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "cisatracurium-besylate",
+      "name": "cisatracurium besylate",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/cisatracurium besylate/AA833863350BB47-jiwanta-furic-80mg-1.webp",
+          "phash": "1110100111001011100101100011000001101000110010111100111100110000",
+          "width": 840,
+          "height": 840,
+          "sha256": "150823efcd9b3d7163d00aac26c869b3ad810f7b49a92d2b3a08314573fb3afd"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/cisatracurium besylate/images.jpeg",
+          "phash": "1101001011111010001011011000010101111001000001010110100100011110",
+          "width": 480,
+          "height": 355,
+          "sha256": "bd6244588b5185244d2b02788a169da5f03d250e0388b94412ecc27eea144cb5"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/cisatracurium besylate/images2.jpeg",
+          "phash": "1011111110010101100101010110101010010100110001001100010001001011",
+          "width": 447,
+          "height": 447,
+          "sha256": "59efa2af9f0529e5f726dc44603dfddcd37b4435caf9e8df4210407cdcec068d"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/cisatracurium besylate/images3.jpeg",
+          "phash": "1011111100110111110100010100100011000100001111100100101011000001",
+          "width": 447,
+          "height": 447,
+          "sha256": "fe2cd832cc9b7201c78dee467569ca5f6f4c5aa97c576b7a754aebceb1acdd24"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/cisatracurium besylate/images4.jpeg",
+          "phash": "1011100110011111110000101100000111000011100100111001000111000101",
+          "width": 558,
+          "height": 358,
+          "sha256": "3cc94d7054d57cae9b429e12d32e91dd2070d741d775a728b15ece9fba1667d5"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/cisatracurium besylate/images5.jpeg",
+          "phash": "1010010000110110001001000011111100110011110110110100100111001001",
+          "width": 576,
+          "height": 330,
+          "sha256": "39c413f41fa947735cf60c21a1278ca6185224fb7cfe86bde1a3b2a41c7286f3"
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "product_id": "citalopram",
+      "name": "citalopram",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/citalopram/citacan-20-500x500.webp",
+          "phash": "1010110111010010110100100010110110010101001001110110100111010000",
+          "width": 500,
+          "height": 500,
+          "sha256": "6f9dca78d591c0b5175a69999f9fd74c339c0d0ccc256be27c3d771bd4c28759"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/citalopram/images.jpeg",
+          "phash": "1010110111000000110100100011110110010100001001110110100111011010",
+          "width": 554,
+          "height": 554,
+          "sha256": "8be86a9f6246d63da5e3711218c277ea655d569e2898b07c0eb304ed5a5cd71d"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/citalopram/images2.jpeg",
+          "phash": "1011110110011000110100000110011101100001011000110011110110011000",
+          "width": 554,
+          "height": 554,
+          "sha256": "4401e801e001763f62a95b54e4ab8dcb97c5044d1c3ec3e4064b2df811aa4f28"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/citalopram/images3.jpeg",
+          "phash": "1011111111000100110000000110101011000000001110110011111111000100",
+          "width": 447,
+          "height": 447,
+          "sha256": "d8807310188d1b101d5223115eb9c054f415be704136f06a39429ee02d0cddda"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/citalopram/images4.jpeg",
+          "phash": "1001010000100110001010011100000111001011011010111101010101101011",
+          "width": 335,
+          "height": 597,
+          "sha256": "204f2d0043dbb6080d61465b1019a3cca53f954f1f9748664ba3ba9c88a91115"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/citalopram/images5.jpeg",
+          "phash": "1001100000011001101001011011011110010011110000100010011110110101",
+          "width": 576,
+          "height": 324,
+          "sha256": "2aed3820d6a5562aa628b516b76ac16cb9591eb590285682dd95205b5712d5b4"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/citalopram/images6.jpeg",
+          "phash": "1000110010011000011111110100010101110011010000100011001101101011",
+          "width": 576,
+          "height": 300,
+          "sha256": "62ef73288a976171373a713c46d4123be6c8b1abc54f95d6a9488d8fdbb8f6de"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "dabigatran-etexilate",
+      "name": "dabigatran etexilate",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/dabigatran etexilate/dabigatran-etexilate.jpg",
+          "phash": "1110111011001100110001010011111110010101001101011100000001000010",
+          "width": 1000,
+          "height": 1000,
+          "sha256": "54f4b7da276362f3a605bc87467344e4cf0747dccdb418f5b2554c224fd32d53"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/dabigatran etexilate/images.jpeg",
+          "phash": "1011111111001010010010010110111111000000000101101001010010110100",
+          "width": 447,
+          "height": 447,
+          "sha256": "76b510278dc516e920026e00bf8f15af27191ae711f6d07155f4a0159ee9575d"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/dabigatran etexilate/images2.jpeg",
+          "phash": "1111101011000000100101010011111001000000010010101011111110010101",
+          "width": 376,
+          "height": 500,
+          "sha256": "9113e1b276f86d1b88b87d7358dad5c875c8c2bfa3b016fba56b1aabdafd1572"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/dabigatran etexilate/images3.jpeg",
+          "phash": "1111111110000000100000000111111110010111011010100100101010010001",
+          "width": 372,
+          "height": 537,
+          "sha256": "77033a26de3eac3bebadfd7c42457a0add47464fc93b11d5dbbd175a3c62ca9b"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/dabigatran etexilate/images4.jpeg",
+          "phash": "1010111100101101110100000111101010000111110000000101101000101101",
+          "width": 223,
+          "height": 226,
+          "sha256": "6c7ff8d4050bfeb260fa2f5c695c0b19fe95305829200a51c2cd822382a59a0b"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/dabigatran etexilate/images5.jpeg",
+          "phash": "1010110110011010110001110010110101101111100100100011000000110100",
+          "width": 245,
+          "height": 205,
+          "sha256": "04769ebde9686525c2e0bc96445d0b5d3d92a3ca74a83cb0d210e7f0faa1d021"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/dabigatran etexilate/images6.jpeg",
+          "phash": "1011100000111001111110001100011111000111101010000011100000111000",
+          "width": 412,
+          "height": 485,
+          "sha256": "533c0111ab1d19e4f4e43b767964bc78f208f872ef47439b5dbc9cafbf0da7bd"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "diltiazem",
+      "name": "diltiazem",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/diltiazem/913Q1m6lKBL._AC_UF1000,1000_QL80_.jpg",
+          "phash": "1001110011000111100110000001111010011101000011010001111011010010",
+          "width": 1000,
+          "height": 791,
+          "sha256": "597670e2cf0aa448b441b6ccf12c055a81b6364b5d206c1e3863293915070a31"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/diltiazem/images.jpeg",
+          "phash": "1011111111000100110010000111000111001000000111111100000010110011",
+          "width": 485,
+          "height": 412,
+          "sha256": "233b248d9723c2f4051a64318f66895c9e93b61383f0bb6fa41a7bc779c0c0bb"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/diltiazem/images2.jpeg",
+          "phash": "1110100101101000110000101100011111000101100100101001011011001101",
+          "width": 408,
+          "height": 490,
+          "sha256": "6a7fe635b57bb890dfc1401950f1f11dfd54f03cf60940ae061cde8b752a82a0"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/diltiazem/images3.jpeg",
+          "phash": "1011001011001111110011010011000000110010110011111001110000110000",
+          "width": 554,
+          "height": 554,
+          "sha256": "6b860a7885481a8f7d02d637e7fd0911b16d731f46420b67a66229223413c74e"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/diltiazem/images4.jpeg",
+          "phash": "1110101011001011101101000110011010001001011110101100001000110100",
+          "width": 255,
+          "height": 197,
+          "sha256": "4aa4ea7bcb65cb767489cff1707ecca602ff36ffc5f329a7d8d07f1161aedd16"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/diltiazem/images5.jpeg",
+          "phash": "1100010111110101010010100101101010010011100010000111101111000100",
+          "width": 576,
+          "height": 342,
+          "sha256": "3b5af6e05a6db676e7563a5d25222545b5a6517a586c31a5bb89e3a487713c99"
+        }
+      ],
+      "split": "validation"
+    },
+    {
+      "product_id": "enalapril-maleate",
+      "name": "enalapril maleate",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/enalapril maleate/Enalapril-Maleate-Tablets.jpeg",
+          "phash": "1110101101001011101101001011010010100101100100011001010010110100",
+          "width": 1000,
+          "height": 765,
+          "sha256": "24a73ce78af18275df8ad746a932be2b46a3f6360420d8aac37e3989bcb3f40a"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/enalapril maleate/images.jpeg",
+          "phash": "1110101101001011101101100011010010000101110001011001010010110100",
+          "width": 509,
+          "height": 392,
+          "sha256": "cff6da33fa0a41228babad8b5c3f81b210fe6592bf9e65b96db34a675921297c"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/enalapril maleate/images3.jpeg",
+          "phash": "1110101011001010110000001010010110110101101001010010010000111111",
+          "width": 194,
+          "height": 259,
+          "sha256": "19ec398caa489970d26f7614b8928f6c211e4bf51898180c4cdaba5126a1af5c"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/enalapril maleate/images4.jpeg",
+          "phash": "1110100111001011100101101001010011001011011010000011010001101010",
+          "width": 554,
+          "height": 554,
+          "sha256": "f4ea62d1dbef48dc1d106ab557e3a0a2d720cf377f714fed030d33fba7859a7a"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/enalapril maleate/images5.jpeg",
+          "phash": "1110101101001011010110101001011000110100001001010001110100110101",
+          "width": 500,
+          "height": 390,
+          "sha256": "e6e87ce7f59cb3c262b4ba96c12f3e1904ab5e64a55053a8208eb68d0bc1a19c"
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "product_id": "ezetimibe",
+      "name": "ezetimibe",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/ezetimibe/61ouleg8yZL._AC_UF1000,1000_QL80_.jpg",
+          "phash": "1010101010010100011011010000101011111011101101001100001000100111",
+          "width": 1000,
+          "height": 854,
+          "sha256": "d97b3ad957df17ea3c020ce03c878f77df0d99f45b812ce6c669e11654b546c1"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/ezetimibe/images.jpeg",
+          "phash": "1010101100011110110101001110000000101011100110110110101100100100",
+          "width": 447,
+          "height": 447,
+          "sha256": "69c9cd01fe5830a5907baa0daff3ec4d35a753ca747dc70db55e71f82da3c315"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/ezetimibe/images1.jpeg",
+          "phash": "1110111100100110100100010101100110000001001001111110010111011000",
+          "width": 447,
+          "height": 447,
+          "sha256": "da3df037df32c86c2b9f24122e08934691b351bd67f9d9cb3a3b48e44a150c48"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/ezetimibe/images2.jpeg",
+          "phash": "1010111010111000110100000110010000111110100110110010011101100100",
+          "width": 447,
+          "height": 447,
+          "sha256": "bec03320385d02486a9bcbbb4368f16d86f44b0e3e8a061c9e7e668066ac389e"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/ezetimibe/images3.jpeg",
+          "phash": "1011001010011001110011000110011010011001011001100011001110011001",
+          "width": 576,
+          "height": 303,
+          "sha256": "d86b087801fd71eaf68dfd5b6881f555ae95ad84297d751b0c44f00c3164edfe"
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "product_id": "fexofenadine",
+      "name": "fexofenadine",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/fexofenadine/81Yxybx0q6L._AC_UF1000,1000_QL80_.jpg",
+          "phash": "1010011000100111011100101101100010011001100011010100101111100010",
+          "width": 734,
+          "height": 1000,
+          "sha256": "ae1fade308d4efd21810a5fa3a10b9f83d3c458a3c29fba5275a5233f38b8dfb"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/fexofenadine/images.jpeg",
+          "phash": "1011111000110110110000011100100111010001100111001100010011000011",
+          "width": 447,
+          "height": 447,
+          "sha256": "2b7af470623982181d1c9eacf3dfe10c52b68b0a28502bd57c63a70b2bb8358e"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/fexofenadine/images1.jpeg",
+          "phash": "1000111110010111110100000010100011100100101110110000011110001101",
+          "width": 403,
+          "height": 496,
+          "sha256": "de0e971c5481126e917677e8ce4c3b558c8a86bfed07dd119afbe04b5a182d31"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/fexofenadine/images2.jpeg",
+          "phash": "1010011100100111011000101111000011100110001001110010011011011000",
+          "width": 199,
+          "height": 253,
+          "sha256": "f8d2d8b4153e64b145d0394721d74ba2ecf4fc9d932b9399be75260c020c80c8"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/fexofenadine/images3.jpeg",
+          "phash": "1111111110101010010100001010000000111110001011100100111011000001",
+          "width": 374,
+          "height": 534,
+          "sha256": "39a738c8f7a988073c61c36f4967e1d41af4f11885fb232435ba5da18e497149"
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "product_id": "fluoxetine",
+      "name": "fluoxetine",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/fluoxetine/Flunil-Generic-Fluoxetine-Capsules-20mg.jpg",
+          "phash": "1000000111000000011111101101011101110101011001100011101011000010",
+          "width": 500,
+          "height": 790,
+          "sha256": "232e71401e5067a4df9eb264c8f07af2361cc5693f2cffc61f06d7f1155e9b2a"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/fluoxetine/fluoxetine-capsules-20mg.jpg",
+          "phash": "1110111010010111110100000111101010000111110010000011011000000110",
+          "width": 2000,
+          "height": 2000,
+          "sha256": "8e18224b8b3695e97151b8d304586edf28c8b6c401132ccf02bd484b70b86482"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/fluoxetine/images.jpeg",
+          "phash": "1111111001001011100101001011001010010001101100111100100100100100",
+          "width": 516,
+          "height": 387,
+          "sha256": "13fa30dbc355ec70436642799a966da15f167a7d15c1ca30a983e295bd4127ed"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/fluoxetine/images2.jpeg",
+          "phash": "1110101010010101110101100010101001111101001011101100001000100001",
+          "width": 516,
+          "height": 387,
+          "sha256": "1bd022b6cdf39c0517caed36eeac2d49befcb3483330d6adf85d3c12820c0247"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/fluoxetine/images3.jpeg",
+          "phash": "1011110111000110110000100011100110010111110001000011101011000010",
+          "width": 480,
+          "height": 640,
+          "sha256": "997670ce000e87e71a360e503c886fce979082241ae8405a05f7f43a64ce93b1"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/fluoxetine/images4.jpeg",
+          "phash": "1110101110010000001111111100001110010100001011111100000000111001",
+          "width": 270,
+          "height": 360,
+          "sha256": "351b4f501a58d2fcb1f64938f5735e1f773b44cfeed3193dea2871be8727724a"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "folic-acid",
+      "name": "folic acid",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/folic acid/images.jpeg",
+          "phash": "1110100110100001000101100101111010010110010111101111100000010100",
+          "width": 447,
+          "height": 447,
+          "sha256": "b378617747219a85d7e68f1f3a3cec4fee5a35c8f4da838d27bbad60c06863f1"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/folic acid/images1.jpeg",
+          "phash": "1111111010010010101000011001001011100001001100001001111011001011",
+          "width": 485,
+          "height": 412,
+          "sha256": "bd7d85a9bd6f0962161c3089fbcab3e0739ec55c7ed3617e09087393e66e5bc4"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/folic acid/images2.jpeg",
+          "phash": "1110111001001000110100011011010110010001101101011001001010010110",
+          "width": 500,
+          "height": 375,
+          "sha256": "d3635e11badb3cbbff4e49a318fec481e6f29429483e617de09c34a92c9d0a9a"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/folic acid/images3.jpeg",
+          "phash": "1010111110011010110000011110100111001000011001000001110011100101",
+          "width": 554,
+          "height": 554,
+          "sha256": "baa31c31d8726656f09e3b6802a77bfe6e330008642a89d777b62e4894345cdb"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/folic acid/images4.jpeg",
+          "phash": "1000010110000111011110100101100001101101001110101011010010110001",
+          "width": 450,
+          "height": 444,
+          "sha256": "06eeb0b035aecf78e8cdb7bf524a357bd842601f9295afb50d195891d4a6c773"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "furosemide",
+      "name": "furosemide",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/furosemide/images.jpeg",
+          "phash": "1011000010010011110011110000111011001111110011000011001000110001",
+          "width": 447,
+          "height": 447,
+          "sha256": "f54afa4bd8b686e041e53ae502762d9c9470f6d187a1b78a90de5ea817b94cd8"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/furosemide/images2.jpeg",
+          "phash": "1011110011000011110001111100001111000011100010011001001110001100",
+          "width": 443,
+          "height": 451,
+          "sha256": "2060c5d4cfcd17a29d2e9c800d6bd64aa127eff2d66688089608eb068d4101fc"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/furosemide/images3.jpeg",
+          "phash": "1100000110100101011110101111000000111110100011000010111111001000",
+          "width": 365,
+          "height": 547,
+          "sha256": "60a4b2c8161133dc88bf66e83bdc68ea8313467be6f225200349de480e1e77a7"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/furosemide/images4.jpeg",
+          "phash": "1011101010001101110000010110100011000001001011110011111011001001",
+          "width": 334,
+          "height": 598,
+          "sha256": "0f152a03efe1f2243eec7d969970d56c5bbf961408e8445ec7f379a4c82a585d"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/furosemide/images5.jpeg",
+          "phash": "1010101111110011111001001111000011110100100110001001001010000100",
+          "width": 332,
+          "height": 602,
+          "sha256": "19a605f1c454bcfa138111a9a5a65bfaec46a597b74689cd7ff1760d1228c38e"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/furosemide/images6.jpeg",
+          "phash": "1110010110011110100110100110000111001011011000011001001010010011",
+          "width": 447,
+          "height": 447,
+          "sha256": "f15c2517190758b51c362d6041bd8d7e7f90102b92433d485c60ab7ec0f93f97"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/furosemide/images7.jpeg",
+          "phash": "1011110011000111110000110011100011000011001101001100001100111001",
+          "width": 387,
+          "height": 516,
+          "sha256": "63ff28767aa1e85255905adb045cc156439d70d751159ea9e9b66498e030e874"
+        }
+      ],
+      "split": "validation"
+    },
+    {
+      "product_id": "hydrochlorothiazide",
+      "name": "hydrochlorothiazide",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/hydrochlorothiazide/images.jpeg",
+          "phash": "1010111110000000110101000010111011100000110100010011111111001100",
+          "width": 245,
+          "height": 206,
+          "sha256": "cc8b345cb561681ddb9e0551f76ea9450419349440cdccf8f0258e600a9a118c"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/hydrochlorothiazide/images2.jpeg",
+          "phash": "1111100011111010000101101001011110000101000001011111100001101000",
+          "width": 375,
+          "height": 500,
+          "sha256": "edb73cf6ab11b9c5f8ce5f47613e4e47ab7d99203ec234b61d4a1c58e04636a3"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/hydrochlorothiazide/images3.jpeg",
+          "phash": "1010110101101101110100101001001010100100111010011001101100001001",
+          "width": 402,
+          "height": 497,
+          "sha256": "665025f7a04665f7b79c9a51b809ba017bd1093a6a58ec08f42bef45aecd058e"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/hydrochlorothiazide/images4.jpeg",
+          "phash": "1011111010011100110000010110001100001110100111000011101110011000",
+          "width": 447,
+          "height": 447,
+          "sha256": "89f4e5892bd7f17bc9d4876e1e46fabfe0ce5ddcbe24c0dbef21223a92f9f02d"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/hydrochlorothiazide/images5.jpeg",
+          "phash": "1111111010010101110001000110111010010001111000010110100010001100",
+          "width": 259,
+          "height": 194,
+          "sha256": "b064f63f8867434d59708cdd7fdcf85d3de069ce1446777cd1c31f022c1201b6"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/hydrochlorothiazide/images6.jpeg",
+          "phash": "1011100011000111110000110011110010010110011010011101011000110000",
+          "width": 497,
+          "height": 402,
+          "sha256": "41a6f677ab2aa0a8cffff061170bb227fa18f4357cae6fb0b29c3c731f4d8dba"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "irbesartan",
+      "name": "irbesartan",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/irbesartan/150-mg-irbesartan-tablet-500x500.webp",
+          "phash": "1111101001111010100101111001000010010001100001011100010111000011",
+          "width": 500,
+          "height": 355,
+          "sha256": "6a61357d637d047fd9a30433281e1f1216ac88564e30735f77f4534832cc19f6"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/irbesartan/images.jpeg",
+          "phash": "1110110101101001110100101101001001101100001111000010100100101001",
+          "width": 500,
+          "height": 311,
+          "sha256": "dd8c8737f0a0ec0d71162d45904820cd7655eb472d57bef8e2f64737f2e9c719"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/irbesartan/images1.jpeg",
+          "phash": "1011111001100001110100001001111010010101110000101100110111000010",
+          "width": 294,
+          "height": 172,
+          "sha256": "6fd9b2c86b95b58814fb7f7ff0fb6037a203a816edaa9d40f466e661b7556829"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/irbesartan/images2.jpeg",
+          "phash": "1110101000110111100001011101010010010101111000001001001011001011",
+          "width": 262,
+          "height": 192,
+          "sha256": "5bc85b57ecdd30bd9621563cddd8d9e55700d2a7a1f4c0e2b36822e0cc13d077"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/irbesartan/images3.jpeg",
+          "phash": "1110100111000001100101100011111010000110110010011001010001100111",
+          "width": 448,
+          "height": 446,
+          "sha256": "047852b49b9ab8c740b806168ef512e7c44061cf1965123d8d51ebf2796b0434"
+        }
+      ],
+      "split": "validation"
+    },
+    {
+      "product_id": "iso-misoprostol",
+      "name": "iso misoprostol",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/iso misoprostol/images.jpeg",
+          "phash": "1011101011000000110110010011111111000000100110010010011111001001",
+          "width": 500,
+          "height": 375,
+          "sha256": "658ba70579b7957cdb486f0d5bd54d86ae355425319021ca92603bf4fa85a5c1"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/iso misoprostol/images1.jpeg",
+          "phash": "1000010111010000011110100010101111011000001111110010111111000000",
+          "width": 447,
+          "height": 447,
+          "sha256": "40eba6eb1c45d439064ccaf2a3e54e8c77a297469914fc8daf7925bdcae0b11d"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/iso misoprostol/images3.jpeg",
+          "phash": "1011101010010101110000000110101111010100011010100011011111001000",
+          "width": 250,
+          "height": 188,
+          "sha256": "c320c6f084af05f5823972b97907f76479cdd8270edb66d9ecd747ff25378121"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/iso misoprostol/images4.jpeg",
+          "phash": "1010110101111110001110101100000111010100101001011000000101011010",
+          "width": 225,
+          "height": 225,
+          "sha256": "c7340481321e1ca04e2784847c97cff15737f3168d7037a1934bcd0354641dc8"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/iso misoprostol/misoprostol-200-mg-tablet.jpg",
+          "phash": "1010111000000101100100110111101001001101100101000011001011001111",
+          "width": 1500,
+          "height": 2000,
+          "sha256": "2a6cc0aba3f9d5ffb227c3dfcf028a72e70839f2674a6afb87fb52ab497ccd63"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "lansoprazole",
+      "name": "lansoprazole",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/lansoprazole/images.jpeg",
+          "phash": "1010000110001010111111111111010110011011001000011100001000001001",
+          "width": 447,
+          "height": 447,
+          "sha256": "ee6a13a9945c01cc1a4ba2ea8bf20cc38d2f6b3f66930cbd0572a3fb1310909b"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/lansoprazole/images2.jpeg",
+          "phash": "1110100110101101010110100010010010010101001110101001001110010011",
+          "width": 425,
+          "height": 470,
+          "sha256": "a53657191b8224f61973ddd4f0b25c062dbbe1d438d4c1a40678548aad54b921"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/lansoprazole/images3.jpeg",
+          "phash": "1011111101101111100100010000000111001110100100010100011010011010",
+          "width": 447,
+          "height": 447,
+          "sha256": "344a67a4ff6a5d1c4dfbb5faf45416c179085bca173cfead6a96439f16678e09"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/lansoprazole/images4.jpeg",
+          "phash": "1011111000001011110000001111000011001001001101110100110111000011",
+          "width": 500,
+          "height": 386,
+          "sha256": "9fdab0de72bbd23f013211365bf9c78543d82d6404f2999d46b7096d5e130969"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/lansoprazole/images5.jpeg",
+          "phash": "1110110111010010100001001001010111100101100111011001100100011000",
+          "width": 554,
+          "height": 554,
+          "sha256": "0bf2593af284e5677806defce8126dbcbcec8480ab14160efef408c8f3df71c1"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/lansoprazole/images6.jpeg",
+          "phash": "1000000100000000100000000111100111111111111101101101100010110111",
+          "width": 375,
+          "height": 500,
+          "sha256": "8a7cd0916488c02c987360e53585f270cd582ffeeb388f48050613f048a7cefe"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "levothyroxine-sodium",
+      "name": "levothyroxine sodium",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/levothyroxine sodium/images.jpeg",
+          "phash": "1000001000001000110011100111001101011111110010100010001111011101",
+          "width": 225,
+          "height": 225,
+          "sha256": "22fa8da56adda9e95413935e59fd432e5a303591569ec0df41e296ca2df0070a"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/levothyroxine sodium/images2.jpeg",
+          "phash": "1011000111001110110011100011000110001110110001110011000010001110",
+          "width": 250,
+          "height": 250,
+          "sha256": "66cb618404242074ce2a954af541dbc66a2a65e547fdb96417b74a72ada2ba76"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/levothyroxine sodium/images3.jpeg",
+          "phash": "1111111010001011100011010011010011001011010101000010000010001111",
+          "width": 357,
+          "height": 560,
+          "sha256": "8d40df91f0d63e57c60a1ad8423612aba7896a7bc8d462b9248bc802d7ed7aba"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/levothyroxine sodium/images4.jpeg",
+          "phash": "1110100110010100100001100110101110011010011001111001011000011001",
+          "width": 225,
+          "height": 225,
+          "sha256": "d09e92ce2aac25658350e1631ed70c6d349b28d92d676e3fddf14aea4c565551"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/levothyroxine sodium/images5.jpeg",
+          "phash": "1011100011000000110001100011101111001100001111101100001110011001",
+          "width": 225,
+          "height": 225,
+          "sha256": "4d16d41da6b2260902963cd2ec78bafbe68d13a2daff7be85ee1b2046c5a93a6"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/levothyroxine sodium/levothyroxine-sodium-tablets-125-mcg.jpeg",
+          "phash": "1101010001010011110110000010110010010111110100100010110110010011",
+          "width": 1000,
+          "height": 1000,
+          "sha256": "f0b900c7c3cd6bce28e488e331217f1a2f4b8913aa9d47df78b1c5b743369bb2"
+        }
+      ],
+      "split": "validation"
+    },
+    {
+      "product_id": "loperamide-hydrochloride",
+      "name": "loperamide hydrochloride",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/loperamide hydrochloride/images1.jpeg",
+          "phash": "1011111111000000100101010011110010100100000101110100101010011101",
+          "width": 515,
+          "height": 388,
+          "sha256": "48b767211c37d0410f3bd81d10506b2076e5173300fad78bb3d8c9124f22ae53"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/loperamide hydrochloride/images2.jpeg",
+          "phash": "1111111101101100110001000011101100111011100000001000000100101011",
+          "width": 197,
+          "height": 255,
+          "sha256": "7627296274d684fb2bf214b80c649d28b6dfcd023806956b167c1c287db6c025"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/loperamide hydrochloride/images3.jpeg",
+          "phash": "1001010101001100110001101101001101101100001110011111001000110010",
+          "width": 453,
+          "height": 441,
+          "sha256": "36f92c9525de7659367edbdf9ca0ba5fc121656591b7e705eec6b42e1757894d"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/loperamide hydrochloride/images4.jpeg",
+          "phash": "1101010111001001011010001101010011001011001111000001010100111010",
+          "width": 415,
+          "height": 481,
+          "sha256": "e01de69933ac989f7047ff80c91dff63ea185f5a121841a0d2ab0c679b687f43"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/loperamide hydrochloride/loperamide-hcl-2-mg-tablets-ip-273.jpg",
+          "phash": "1111111011000100100000010010101111000000011001101111111010010001",
+          "width": 500,
+          "height": 500,
+          "sha256": "cc242d185b55da6834f7600d1cb6f746c0ad0e2a001b18a3fb2c178f82c51447"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "lorazepam",
+      "name": "lorazepam",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/lorazepam/images.jpeg",
+          "phash": "1100111000001100100111000001111010110001000111111011100011100001",
+          "width": 225,
+          "height": 225,
+          "sha256": "19a6545bd9d94c6df4ced7279321886d648b4199108bb868249d764e30767002"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/lorazepam/images2.jpeg",
+          "phash": "1011111000111110111000000111000011001001110000011000111111000001",
+          "width": 225,
+          "height": 225,
+          "sha256": "8fd093e1c8d1db2adede0c90f518f2b2468d00a7d35cf7aa1ce2f4a33b68b4dc"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/lorazepam/images3.jpeg",
+          "phash": "1111111001101010100101011001000111000001100101011001000110010101",
+          "width": 408,
+          "height": 490,
+          "sha256": "8be1703636670e3b0987c80b4fa935b7713570da62b0c941ccacd5c1aa94c5b2"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/lorazepam/images4.jpeg",
+          "phash": "1100111001001100101100010011001110110001111000010100111000011110",
+          "width": 225,
+          "height": 225,
+          "sha256": "036b1f392725351a5fc75979c72ec1ea9438578041c3d0c470dc86132b1039ef"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/lorazepam/images5.jpeg",
+          "phash": "1100111011100101101100010010101010110001010100100101000101011011",
+          "width": 499,
+          "height": 375,
+          "sha256": "60a44b5c207f98ef1624687ea6d9dc23f2167da9ee52bf7bba4c73b5c5dd8d0f"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/lorazepam/images6.jpeg",
+          "phash": "1011111010000101110000000110101000111010100101010010111101101010",
+          "width": 447,
+          "height": 447,
+          "sha256": "e5c7b1780e0567d694407f05d5a5efa39a76ceddfa7d8b88002d98b7847c3d75"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "losartan",
+      "name": "losartan",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/losartan/images.jpeg",
+          "phash": "1010101110000111110001010110000001111000100111101000011101100011",
+          "width": 447,
+          "height": 447,
+          "sha256": "ed3004dca8af0db45556725eb885b6c81eee74b67a5e96b9df986f1383202319"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/losartan/images2.jpeg",
+          "phash": "1011101010000111111000000110100010011111100001110110100010011100",
+          "width": 516,
+          "height": 387,
+          "sha256": "b55fccfd5e9362619a7fc9e1d54203e611e69cc43468f3f6977b1c4390f8f329"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/losartan/images3.jpeg",
+          "phash": "1010111000101111101000101001000000101101011011010110011111000010",
+          "width": 403,
+          "height": 496,
+          "sha256": "2b07e3560cf13e9c936b9911d7d152c5e5b63c4e2ba0649e08a371785e1bd780"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/losartan/images4.jpeg",
+          "phash": "1010111000101101001011001001000011101100011011010110110110010001",
+          "width": 196,
+          "height": 258,
+          "sha256": "480bf75317efb2b831c887be72e500575dd44924dae55ed519f3c5bfc2dc049f"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/losartan/images5.jpeg",
+          "phash": "1000000000111111111010001100000101111010011011101001011110000101",
+          "width": 220,
+          "height": 220,
+          "sha256": "c1722867c2a20ff6cf65901b8b2116ad8628c3b66ce4d451e9e708ece2926946"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/losartan/images6.jpeg",
+          "phash": "1010111010001011110100010110010000111110100110100110010001100101",
+          "width": 225,
+          "height": 225,
+          "sha256": "19b17dd96f387cec3983f2bc98e81cf2c4e7455ed160421994a266bc8d2b2658"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "magnesium-sulfate",
+      "name": "magnesium sulfate",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/magnesium sulfate/Magnesium-Sulfate-Injection-50-.jpeg",
+          "phash": "1011100011001011100000110110010011001111010011011100010011000101",
+          "width": 1000,
+          "height": 1000,
+          "sha256": "cdd12bed91755cc72393983832703e10a6df159c85401951d54e3e7bd07b6e51"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/magnesium sulfate/images.jpeg",
+          "phash": "1110101111011010110001110010010101111000000110000011010001101001",
+          "width": 576,
+          "height": 324,
+          "sha256": "d8390f747cb79fb288ea8ba22b863e5d5cc34e22ea57f3721b81ee6144bcac0c"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/magnesium sulfate/images1.jpeg",
+          "phash": "1000100010010101110000010110001101110111110010000001111110011110",
+          "width": 250,
+          "height": 202,
+          "sha256": "993452892eaf6262c583974a47f4bdf0f96508f333ae0b83b5c99469f2406355"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/magnesium sulfate/images2.jpeg",
+          "phash": "1011010001100100110010111001100010001111110010110011000010011011",
+          "width": 387,
+          "height": 516,
+          "sha256": "7beeb3f90c81702589ebaf8a396b93bedbd5552d2205f8f2acafd2d1f9de186b"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/magnesium sulfate/images4.jpeg",
+          "phash": "1111111110000000110000010111111010001100000110111111000111000000",
+          "width": 409,
+          "height": 488,
+          "sha256": "74808611a1b4bc8b9e30eefc7cc075064d2e01aa543b8aefcd90b1f6ceed0690"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "metformin",
+      "name": "metformin",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metformin/images.jpeg",
+          "phash": "1110101010000111011110001110100111000010100100101011010000001111",
+          "width": 439,
+          "height": 455,
+          "sha256": "11cbaf6c8cca2813b3eb5530ae6e3ecee952a508c9d104b51e815bce7349b46d"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metformin/images2.jpeg",
+          "phash": "1110111001001010100100011001000110010101011011000110101011100110",
+          "width": 447,
+          "height": 447,
+          "sha256": "89eb77f1005a71610c4a460601eedfcf897fd31cbe4f4699d8667e0269523831"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metformin/images3.jpeg",
+          "phash": "1011111110011110110000001110000111010000100111111100000011100000",
+          "width": 371,
+          "height": 539,
+          "sha256": "074422d1ea6fa29eed43fa4a6b282a85240796decccefacac384b815a6f38b1a"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metformin/images4.jpeg",
+          "phash": "1110011010111101101110011110011011100000000101001001000100011001",
+          "width": 500,
+          "height": 500,
+          "sha256": "a5f2c10868e2ba2d044f13237c6e54d4eaafba9386910cb653d4e05b7029f3dd"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metformin/images5.jpeg",
+          "phash": "1100111110010111101100010111100010010100000001110110001111100000",
+          "width": 447,
+          "height": 447,
+          "sha256": "d4b0e5ae25104989d61192d700c69ce9d5b98efc96ff0c3a2da3a77a63824aeb"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metformin/metformin-hydrochloride-tablet.jpg",
+          "phash": "1111101011000100100011010011111111000000001110111011001011000000",
+          "width": 1231,
+          "height": 1064,
+          "sha256": "cbd58bda5c7b5290fb1c73dc09df611d6dbda275145f01c8483154f1bf139900"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "metoclopramide",
+      "name": "metoclopramide",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metoclopramide/Reglan(Metoclopramide-HCL)-Tab-10mg-UK-1.jpg",
+          "phash": "1011111100100101110000001101001010011111000110100011000101101001",
+          "width": 400,
+          "height": 400,
+          "sha256": "ae1e4f3ebff42f97f4be55c84c5e14c2cbec2e4fd88b12fcdb2bcc6434f0acb5"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metoclopramide/images.jpeg",
+          "phash": "1011011001100110110000101001111010011011111100001101100000001001",
+          "width": 554,
+          "height": 554,
+          "sha256": "75f373814ae032e77ff2cc55ce19d49c6800071e60c9760c2d8a9413f9e4ce60"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metoclopramide/images2.jpeg",
+          "phash": "1010010011001011011000110110011011001100100110011100111000010011",
+          "width": 447,
+          "height": 447,
+          "sha256": "b2f698b686b6a1f6dd1ab59b281e9a5cadc4669ee4d893c76321742629c5a607"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metoclopramide/images3.jpeg",
+          "phash": "1110010011000110100010110010011010001101100110011001111110001001",
+          "width": 447,
+          "height": 447,
+          "sha256": "09263b7743f0b37476b1af301abf2aebbc79564261f18abfc7880aa512cecb83"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metoclopramide/images4.jpeg",
+          "phash": "1011000000101100101100111100110011001110110001101100111000110001",
+          "width": 408,
+          "height": 490,
+          "sha256": "96246d4b3f2d6bdee833d4af51e3c862215a0cbac34e0974cc17163a7eb0c0c5"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metoclopramide/images5.jpeg",
+          "phash": "1111010011010011001011011100001110101001001010011000101000111010",
+          "width": 556,
+          "height": 359,
+          "sha256": "a9609c20f22d732f3ffb2f9f1fa803d06acd0caec687856e301379bfe90f3848"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "metoprolol",
+      "name": "metoprolol",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metoprolol/91eR2SgdjSL._AC_UF1000,1000_QL80_.jpg",
+          "phash": "1000111100111111000001001101000001111110001111000011110010011000",
+          "width": 1000,
+          "height": 824,
+          "sha256": "db18de807e5674d372f057fea248cae4f47a0636f80261de0d7a843145ca4b52"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metoprolol/images.jpeg",
+          "phash": "1010111000101110110110011100000011100100011001001001000111011011",
+          "width": 447,
+          "height": 447,
+          "sha256": "27d12d09395db3c75bf71a3c715b934948d53a235164d9e68d9f7fa40e4aab0f"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metoprolol/images2.jpeg",
+          "phash": "1011011110100010000111001001100111100001001100111110000111011000",
+          "width": 576,
+          "height": 336,
+          "sha256": "a3134c2970f63233d52ec6f37e6017ff805b5a8a5617769775493c978d9afed9"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metoprolol/images3.jpeg",
+          "phash": "1010111110011010111011100101001110011010000100101110010000100100",
+          "width": 572,
+          "height": 349,
+          "sha256": "0bf8d308bbf67ac6c85bb4d1dfe8ee45de15352e14d728bd832d8addeb3d767c"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metoprolol/images5.jpeg",
+          "phash": "1011011100110111000100101100100011011001100110010110001101100100",
+          "width": 400,
+          "height": 500,
+          "sha256": "19951d05191bda332db17ce3ce18ee539e8b0dac7247d8e1f77f1298c4927532"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "metronidazole",
+      "name": "metronidazole",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metronidazole/images.jpeg",
+          "phash": "1110100011000111000110110111101010000110011001001000010101111001",
+          "width": 416,
+          "height": 480,
+          "sha256": "fdb865a3a9f440f71490b756d221150e7d56bd3191b3c9d7470f505cd4a94695"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metronidazole/images2.jpeg",
+          "phash": "1010011001000110110011000010110100111101110000011101001111010010",
+          "width": 447,
+          "height": 447,
+          "sha256": "2fcf92df59a7dfc3555d0ce1ef38e19c51a3cfd154df48cf2896d37b64aa5658"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metronidazole/images3.jpeg",
+          "phash": "1011010111000101110101010011101101101011100000100100101010010100",
+          "width": 387,
+          "height": 516,
+          "sha256": "edd7a16da71090804735c7e91e65447e24824c8a6fe55ce7741a55130cac09d9"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metronidazole/images4.jpeg",
+          "phash": "1011111110010100110000000110111011010001000110110010011010011001",
+          "width": 554,
+          "height": 554,
+          "sha256": "bee8f158e3a21124ee2224023ce927dde250e708d0a935d7974072f238cabd0f"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/metronidazole/images5.jpeg",
+          "phash": "1110111110011001100101000110100010011010001101010011001001101100",
+          "width": 447,
+          "height": 447,
+          "sha256": "0df7c105edd06da89bcc317495877bac64f5f25ec5c97e9a018040ff89822bed"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "ofloxacin",
+      "name": "ofloxacin",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/ofloxacin/images.jpeg",
+          "phash": "1100001101000111001011010011100000111010010001101100011111101001",
+          "width": 447,
+          "height": 447,
+          "sha256": "be2b8fb090f9b08abb4a042815ec0d93147e61b0d7f4258b0fe74d2a7f7a41fb"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/ofloxacin/images2.jpeg",
+          "phash": "1110101001001010100100011011010110001110001101000011110100110110",
+          "width": 478,
+          "height": 418,
+          "sha256": "a96d1b053f4b04acf4e20e8351b48be35807d3df25aac2c7b99412b6acb94d5d"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/ofloxacin/images3.jpeg",
+          "phash": "1010101110000101110111000100101110110001011011001000100101110010",
+          "width": 590,
+          "height": 338,
+          "sha256": "caff2c42f7723c61b0387949238464ac014e12314f3f5474f825d647f760d73a"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/ofloxacin/images4.jpeg",
+          "phash": "1010110111001011110100001001000001101011011000111001001100111001",
+          "width": 447,
+          "height": 447,
+          "sha256": "8ff30a80c5451468a3b059b27ae305e556d51234f3ac2a074c40dc73a59ad30a"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/ofloxacin/images5.jpeg",
+          "phash": "1010101110000101110101000111101010000011100101000111111010000011",
+          "width": 500,
+          "height": 500,
+          "sha256": "12b147704f69667ee6a90d9f41a31f5ca4b7b7aab618b52ae093cc462c662484"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/ofloxacin/ofloxacin-tablets-500x500.webp",
+          "phash": "1100001110010010011011000010110100111100001110010011110001101101",
+          "width": 500,
+          "height": 500,
+          "sha256": "34134ad3392829d79a1c058be1e9eb912a7835534b5357099389816e6e23439b"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "omeprazole",
+      "name": "omeprazole",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/omeprazole/images.jpeg",
+          "phash": "1100011111000101110000001001011100011111111000100011100000011110",
+          "width": 461,
+          "height": 433,
+          "sha256": "5b28b3f95d1836e68a501eadaa1730c0e5c1bb7d4df1df46bb2e5cd1f48d8dd9"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/omeprazole/images2.jpeg",
+          "phash": "1011000100011111110001101110010000011001001110011000011011100110",
+          "width": 441,
+          "height": 453,
+          "sha256": "d0fa59e6290c71fba788e454b0a0538f6e292fcba490264f64b47fcad0e53643"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/omeprazole/images3.jpeg",
+          "phash": "1010111110111111110100000110000011010001010000001100000111010111",
+          "width": 225,
+          "height": 225,
+          "sha256": "031afec6b78a58c791021bcc33b7f0a89216d82eeefcda52209a63c786358832"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/omeprazole/images4.jpeg",
+          "phash": "1110101110110101010011011011010101000001010010001100100110001110",
+          "width": 590,
+          "height": 338,
+          "sha256": "e411712edbd0cbfa409ed0d5656e8c298aaade82f01b521f7ce7987ddac2e86b"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/omeprazole/omeprazole-20mg-capsule-1000x1000.JPG",
+          "phash": "1011100000111000110000111001010011000110110001111100011100111100",
+          "width": 1000,
+          "height": 1000,
+          "sha256": "36ec3e13cdedfc0f306f17dc8706b6de9feedfa9c6f969f125c78fcf71436f5c"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/omeprazole/omez-capsule-1000x1000.jpg",
+          "phash": "1111100101001011100100010000011010010100110011010100101110110101",
+          "width": 757,
+          "height": 1000,
+          "sha256": "c68ebf81900f72e8eaf43d1d07de61af6af0c075ac84281a81b0e50307a51dc7"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "oxazepam",
+      "name": "oxazepam",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/oxazepam/images.jpeg",
+          "phash": "1010111110010100110100000110001010011111100101010110100010001110",
+          "width": 447,
+          "height": 447,
+          "sha256": "e6c82c0204cbf94fd33f1008c0688955d176a8b5ef67b260075b41fe1d3d570a"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/oxazepam/images1.jpeg",
+          "phash": "1010111011000010110100001000110110010001001101110110010101101101",
+          "width": 480,
+          "height": 310,
+          "sha256": "74c9d5e03946bc3930fbc0f2528beecd27c6b57cf5772a5b65ed8da207b49e50"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/oxazepam/images2.jpeg",
+          "phash": "1010101100011110111101001010000110010000011000011101101001111010",
+          "width": 480,
+          "height": 280,
+          "sha256": "5b9568a07481febff0fbf9f5cde76daa3ccc6fd70f46235a785a13dce3c8e97f"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/oxazepam/images3.jpeg",
+          "phash": "1010000010001101011110000100011110110101011110101001011101110000",
+          "width": 568,
+          "height": 352,
+          "sha256": "3ff983e23a8fa80336d4fab2ad36f6ebc833e27b71260e1c7c5c365c5b245dcb"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/oxazepam/images4.jpeg",
+          "phash": "1010111110011100110100000110001100001111100111000110000001101110",
+          "width": 447,
+          "height": 447,
+          "sha256": "2b07cc25e5af61d8ccee021ed1769ef012a99aa825aa44005a1f9830b1b0df1c"
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "product_id": "pantoprazole",
+      "name": "pantoprazole",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/pantoprazole/3.jpg",
+          "phash": "1010111011000111100101011001111011000010011000101100000100110101",
+          "width": 625,
+          "height": 625,
+          "sha256": "2e298dcd4f0fe166dd3b01062743a8316892ea1742436c2b382aa8d8711504ad"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/pantoprazole/images.jpeg",
+          "phash": "1011111111000110110000100011001000111011110000101110000100011001",
+          "width": 171,
+          "height": 295,
+          "sha256": "fd17ce3f9df9d9e98627687f70b11348a882de67e88fa10358305613dad067de"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/pantoprazole/images2.jpeg",
+          "phash": "1011111110111100001111100101000010001001111001100100000111000001",
+          "width": 395,
+          "height": 506,
+          "sha256": "6aca4d983c75b3fa90098deadf3f89b549b0d60048bfcdebd321c32e6c80761e"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/pantoprazole/images4.jpeg",
+          "phash": "1110111001100100110001011101001111000100011011001110010010010001",
+          "width": 447,
+          "height": 447,
+          "sha256": "8be34d445a5a2d0f2422e3071f877e6cf435f24768885ff70994f4b02a602fed"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/pantoprazole/pan-40-mg.png",
+          "phash": "1111111001111110100000011000000001011010001111010011111001000010",
+          "width": 1191,
+          "height": 1834,
+          "sha256": "63e2a3f3282426321153ddade9cbbaa33f72e9a3e42bfcf24089ee4e2ab3a62e"
+        }
+      ],
+      "split": "validation"
+    },
+    {
+      "product_id": "paracetamol",
+      "name": "paracetamol",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/paracetamol/images.jpeg",
+          "phash": "1110101001101010100101010111101010010100011110001001010100111000",
+          "width": 482,
+          "height": 414,
+          "sha256": "9caff6162901db121293d41cbf3a7d34b19ce8f06f0c92d8aa9d9917abddbb2b"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/paracetamol/images2.jpeg",
+          "phash": "1111111100110111101100011100101010000000101100001000010111001010",
+          "width": 434,
+          "height": 460,
+          "sha256": "02cfef5efab0c7ccf1da8487ad4e471cb79256e0251b71014db3965b913826b0"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/paracetamol/images3.jpeg",
+          "phash": "1011111100011110110000001110000010000011010011000011110010011111",
+          "width": 380,
+          "height": 380,
+          "sha256": "7bca9c9404f58a84477f4f825dd620181f2d54e9c6f16fee72927ebd2d0cad05"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/paracetamol/images4.jpeg",
+          "phash": "1011100001000011101001000010100011001011011101101001011101101101",
+          "width": 482,
+          "height": 414,
+          "sha256": "e29823a9ce3ffbd06cb9362a3c0090f6664752d839c6010144b70046426e079e"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/paracetamol/images5.jpeg",
+          "phash": "1111101100111111100001001101000011010001000001100110111001001001",
+          "width": 225,
+          "height": 225,
+          "sha256": "9c43d4120beb1a98d1c318709d7a0307fe7d99bad5c1082051863dda07546926"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/paracetamol/images6.jpeg",
+          "phash": "1110111011000000100100010011011110000001001110110110011001101011",
+          "width": 225,
+          "height": 225,
+          "sha256": "7f8c2a8352fd6b3ad88819619a9f5cd9d5d3a3fb2d304da0955f5018d2964153"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/paracetamol/images7.jpeg",
+          "phash": "1111101010000101110000110111101010000101011111010011000000111000",
+          "width": 225,
+          "height": 225,
+          "sha256": "ab857506720cdb1bd84477a952714d821bafbef77438507199dcc1931e54e474"
+        }
+      ],
+      "split": "validation"
+    },
+    {
+      "product_id": "prednisone",
+      "name": "prednisone",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/prednisone/images.jpeg",
+          "phash": "1001010001010101101010110110101011000101100001011100000100111111",
+          "width": 438,
+          "height": 456,
+          "sha256": "4084c0ecefcf0c8040444a3d43588fa3c35885ba7956a5b22403b1c2c6573f95"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/prednisone/images2.jpeg",
+          "phash": "1101011101010101100000011000000001111111001111111100010010000011",
+          "width": 420,
+          "height": 476,
+          "sha256": "1e5c62120d60aed458e0481309732671567039c3fcb4f064ac59af573cd30d43"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/prednisone/images3.jpeg",
+          "phash": "1110101000111011100101011101010011000001001011011011010011000010",
+          "width": 386,
+          "height": 500,
+          "sha256": "4c6d52dfb61315d9a39b5bb0ccff5c90a241b115832e256434d817af749afd6e"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/prednisone/images4.jpeg",
+          "phash": "1010111111000101000101110011101010010000011111101011000001010010",
+          "width": 250,
+          "height": 250,
+          "sha256": "e27773da0da4ea707161f2cca9f2750dc3127a6b898d3b0886c4c82c1718e03b"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/prednisone/images5.jpeg",
+          "phash": "1110010010011100100100110110100110011100101100110110100010000111",
+          "width": 638,
+          "height": 480,
+          "sha256": "5194667cdbd6c1a637fb35f2300215eff68a2a7499ae6446a97a1984b634af7c"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/prednisone/prednisolone-10mg-tablet-500x500.webp",
+          "phash": "1001000011000000011111100110111100001111110100000111100101011001",
+          "width": 500,
+          "height": 435,
+          "sha256": "fcdb0f3c6f3cc9056135c6c5bfc791d7a89c10281706c4c41d543353ea3b036a"
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "product_id": "prochlorperazine-maleate",
+      "name": "prochlorperazine maleate",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/prochlorperazine maleate/images.jpeg",
+          "phash": "1010100111010010001001110110110011010110001010111000010010111001",
+          "width": 576,
+          "height": 324,
+          "sha256": "15bb7e183beb7b7275a5b27fa8cca41d35add162c198c4cd572aafac63229da2"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/prochlorperazine maleate/images1.jpeg",
+          "phash": "1111101000111110110000011110000110000101110110101001011010010000",
+          "width": 447,
+          "height": 447,
+          "sha256": "ef525a7a9835f0de8f2c08116e24f85cab4d4f992b2d9b36ac5e868c0f0fd702"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/prochlorperazine maleate/images2.jpeg",
+          "phash": "1011100011001000110001111001011011000111001010011001001101101001",
+          "width": 447,
+          "height": 447,
+          "sha256": "bb0f788d8f2ac22e7abb2d8effb68be6830eb56e7eb37678d4e1b310fdd6b2ff"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/prochlorperazine maleate/images3.jpeg",
+          "phash": "1011111111000001110001000001011000111010011010111100010110010100",
+          "width": 447,
+          "height": 447,
+          "sha256": "c349a794ec0d6f24a54027d454fdccef98f7ac713cc179d4102c7a93b7db139f"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/prochlorperazine maleate/prochlorperazine-maleate-tablets-500x500.webp",
+          "phash": "1111101010010101100101010110101011000001001010011010010101101010",
+          "width": 500,
+          "height": 409,
+          "sha256": "648e382c07c4e6e47274c74b3ef67e1a87e30072a9a467ff409817d2fec1a72d"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "sodium-chloride",
+      "name": "sodium chloride",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/sodium chloride/images.jpeg",
+          "phash": "1010010000111001100010111011001100110001110011001100111000110011",
+          "width": 554,
+          "height": 554,
+          "sha256": "04233c098703ba2292de4e42eb7dfda87729e96b83cb00871a68cb87eda8bbc7"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/sodium chloride/images1.jpeg",
+          "phash": "1011010100111001100110101001110011001101011001100011000110001100",
+          "width": 554,
+          "height": 554,
+          "sha256": "922397ae5476022a8249d910f613a2472b0f1a04d324045555525a829294a9f7"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/sodium chloride/images2.jpeg",
+          "phash": "1011111100011001110000001000111111001110110100000000111010010011",
+          "width": 368,
+          "height": 543,
+          "sha256": "6a2231cf9d0a583360379d99909ce8ba8843467cd96e3653bb5ca00cfd9daaf9"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/sodium chloride/images3.jpeg",
+          "phash": "1110010001001001110011111001100110011001011001100110011000110100",
+          "width": 450,
+          "height": 450,
+          "sha256": "37895558a58f31b26d8c3123216672898225d964546149385ee711cc3082e4b1"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/sodium chloride/images4.jpeg",
+          "phash": "1011101100011010110000001100110111000101110011000101101110110000",
+          "width": 203,
+          "height": 249,
+          "sha256": "d1e4860fe51a7f6a460b8e4076c1555b3e1cb792569ad9a06679e70a612930a1"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "spironolactone",
+      "name": "spironolactone",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/spironolactone/25mg-spironolactone-tablet-500x500.webp",
+          "phash": "1110111110011000110100010110011110011100001100000110000110011100",
+          "width": 500,
+          "height": 500,
+          "sha256": "b102d86993e979b52bb2dfe46374334989fe1cb129fc8d7ab9ae4d3d8ab5aa57"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/spironolactone/images.jpeg",
+          "phash": "1110111110011101110000100100101010010101011000101001010001100110",
+          "width": 447,
+          "height": 447,
+          "sha256": "7cd115a1f9074ddbbf3fa50ad50a704373124757ff9a6d113129aeac3123cfee"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/spironolactone/images1.jpeg",
+          "phash": "1110100110010110100101010110100110010010101001010110101010010011",
+          "width": 275,
+          "height": 183,
+          "sha256": "d5f768606bea489bbe404c64c4471e10c230928246a6c2c16d4d8ead43b55124"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/spironolactone/images2.jpeg",
+          "phash": "1011110101111101110000101001001111000101011001000001001110010010",
+          "width": 623,
+          "height": 491,
+          "sha256": "2eccd7c11c58364f7e7e0303f3ca19b940f00382cdeb9cbdbc3a02ce11fb7cd2"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/spironolactone/images3.jpeg",
+          "phash": "1010010010001111100111110011010010001011001111000110010011010010",
+          "width": 447,
+          "height": 447,
+          "sha256": "2e4a3008f4bde09a393d05c491c93bb4c67fd5040165b73a691c064f1d88e3ef"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/spironolactone/images4.jpeg",
+          "phash": "1011101111010100001011011100000111010010001111001000010100111010",
+          "width": 447,
+          "height": 447,
+          "sha256": "0ac1c75214d2e01e51f37d3a747e570815838038a8e8234d782437f657b7f820"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "terbinafine-hydrochloride",
+      "name": "terbinafine hydrochloride",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/terbinafine hydrochloride/250-mg-Terbinafine-Hydrochloride-Tablets.jpg",
+          "phash": "1110100110100001001011010101101010010111100100101001101010000111",
+          "width": 500,
+          "height": 500,
+          "sha256": "7111ca29e0e3f09b92c85726643570307300c9abf061e478b27dfbae491a818f"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/terbinafine hydrochloride/images.jpeg",
+          "phash": "1111111000111111110000001100000101011000011001101010000100110110",
+          "width": 447,
+          "height": 447,
+          "sha256": "667e2bb3ad4dfee01d75f957d7937c7f0f738c61b4f183283f297c46c6da616b"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/terbinafine hydrochloride/images1.jpeg",
+          "phash": "1110100111011110110000011010010000011011010110101100001111000001",
+          "width": 363,
+          "height": 550,
+          "sha256": "03cc4423f17d9db0ed058847c6006ac36f333cddcbd3dac550a9709876640934"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/terbinafine hydrochloride/images2.jpeg",
+          "phash": "1010101010000001110000011111100001111000010111001001111110000111",
+          "width": 198,
+          "height": 255,
+          "sha256": "2e77f149ca7d53d8b55bb8ca242b0283fab900618d487fdf0cef92601725381e"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/terbinafine hydrochloride/terbinafine-hydrochloride-tablets-250mg-10-x-7-tablets-blister-pack-759.jpg",
+          "phash": "1010111110001101110100000111100010010111001001101001001010100110",
+          "width": 500,
+          "height": 408,
+          "sha256": "7c2692ca677cb83defda95d90994c5ac69b0789846f8d26c7aa318109e79119c"
+        }
+      ],
+      "split": "validation"
+    },
+    {
+      "product_id": "ticagrelor",
+      "name": "ticagrelor",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/ticagrelor/images.jpeg",
+          "phash": "1001111110011101100101000111101111100000001010111100010000010100",
+          "width": 515,
+          "height": 388,
+          "sha256": "29aa16af97893df1c50130d043817fd4d0640a3ad431ac9865468cf3e247e257"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/ticagrelor/images2.jpeg",
+          "phash": "1011111111100010100000110111001000100111100101001110000010000111",
+          "width": 354,
+          "height": 499,
+          "sha256": "e112ce2aeabe95243294bcde1e9304371a5db9580a9034b47c55c72c40ac929d"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/ticagrelor/images3.jpeg",
+          "phash": "1110101011011100110001101011000010110100100111001010000110110010",
+          "width": 496,
+          "height": 403,
+          "sha256": "2e26a400ca3fb2131fe014d0f8a9a3161e1a822d9380352b8d7b79cd6d9fffa9"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/ticagrelor/images4.jpeg",
+          "phash": "1110101011000001100101010011111010110100110000010100101110010101",
+          "width": 447,
+          "height": 447,
+          "sha256": "25bc3ba7f3789389b5e9b47283caaff8a3d6bad729bb032ff6c137357f604f21"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/ticagrelor/images5.jpeg",
+          "phash": "1110101111011011100101000011010001000011110101001111100001001000",
+          "width": 447,
+          "height": 447,
+          "sha256": "607f9ba604c037b5c83814c99499fe76a67e858318e8598c12ee61cd4fadec16"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/ticagrelor/images6.jpeg",
+          "phash": "1101101001001010101001011011010100011111101001000110110001001010",
+          "width": 571,
+          "height": 536,
+          "sha256": "7dd25fcac4eb0558bbbe0033dcc0d28575088238421d32294a78e9902e59088c"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "venlafaxine",
+      "name": "venlafaxine",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/venlafaxine/images.jpeg",
+          "phash": "1011100010001101110011011101001011001101001011001001001110010010",
+          "width": 442,
+          "height": 452,
+          "sha256": "ef209bb8b5f7e92a152a377d9fab9a3374cee8904d6206663618b4135e06a22c"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/venlafaxine/images2.jpeg",
+          "phash": "1011010010011001110010110110010011000001001001111001111111000001",
+          "width": 447,
+          "height": 447,
+          "sha256": "ed63c1a48cf7ddcbd98e839412bf2d2155426dacb52c6beda1e29d2dbcbbc979"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/venlafaxine/images3.jpeg",
+          "phash": "1110010000111001110011101100011010001111101001000001101100100110",
+          "width": 223,
+          "height": 226,
+          "sha256": "6dcb471cdb0046582b01e237c4def70915177994809696e6dc9de53c7ab0299a"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/venlafaxine/images4.jpeg",
+          "phash": "1111010001110011110001000101011001101001001010011001011010110010",
+          "width": 194,
+          "height": 259,
+          "sha256": "bd2907e40bbf1be323569a7b671e48839d7806730f833b5baf4b2b98f418ffc8"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/venlafaxine/whatsapp-image-2024-12-06-at-9-52-20-am-500x500.webp",
+          "phash": "1110101010010101010011100110100010010101001110101001000101101011",
+          "width": 500,
+          "height": 500,
+          "sha256": "796dd674c2f9d5252b81bc94cc7d1e024a2f57eeb49b467502bbc4c9ef1bb524"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "verapamil-hydrochloride",
+      "name": "verapamil hydrochloride",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/verapamil hydrochloride/images.jpeg",
+          "phash": "1010111110010001110100000110101000101011100101010011011001101010",
+          "width": 250,
+          "height": 250,
+          "sha256": "63d3e84ac01d3d2f7ece9f1b435e1b2de307f9097e8efece411adf4e56571bc1"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/verapamil hydrochloride/images1.jpeg",
+          "phash": "1000001110111111111111000100000000000011101111111111000001000001",
+          "width": 447,
+          "height": 447,
+          "sha256": "3a29d3a3b187d118e4e75009408a0e76481cf150b2e8792deaa80dd6cc3d826e"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/verapamil hydrochloride/images2.jpeg",
+          "phash": "1000001110111100111111000100001110110100011000100110100110101100",
+          "width": 225,
+          "height": 225,
+          "sha256": "d08fc5f3fbb6569e9d0eec44835d3cad7c39695bb2bf7b5724437ddac9cccc12"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/verapamil hydrochloride/images3.jpeg",
+          "phash": "1011111001100111110000011001000000111110100001110011110001101000",
+          "width": 190,
+          "height": 265,
+          "sha256": "b3fb6fefcbfddba6c4d0748401a4d8a9c186ca9ba2a0b7edbea0106ef9e773a1"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/verapamil hydrochloride/verapamil-40-mg-tablets-500x500.webp",
+          "phash": "1010111110010101110100000110101010001011100101010011101011100000",
+          "width": 500,
+          "height": 395,
+          "sha256": "0233611bb76bb572994a052e6df9fc12067ae14c306e938621c587ec5d1621cc"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "vitamin-b12",
+      "name": "vitamin b12",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/vitamin b12/images.jpeg",
+          "phash": "1010010110010101110100011100000011010101101101000010111101101010",
+          "width": 476,
+          "height": 420,
+          "sha256": "4853b94e9ac4a410304f67099ebcc434084f4d1c484247c9e53fd3f6e754f447"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/vitamin b12/images1.jpeg",
+          "phash": "1100101011001000110110010001100110110000011000111110011011001110",
+          "width": 274,
+          "height": 184,
+          "sha256": "7ef5c73684169909d25143d5c53b7ad6b98f91f7a2a44f9eab03ef2216783761"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/vitamin b12/images2.jpeg",
+          "phash": "1110101011001100100101010011001111001110100111000110101011000000",
+          "width": 400,
+          "height": 352,
+          "sha256": "ef89252a7959477c0651fdc104970d3ffb099c79c73270c5818f5d4fd9043416"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/vitamin b12/images3.jpeg",
+          "phash": "1101011101110001101010000110000011010000100011100111011101111000",
+          "width": 335,
+          "height": 597,
+          "sha256": "d71cee665775d772eb810ff4f40a8f67db1af52fc945171d7db683e4679b6f23"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/vitamin b12/img-20241211-wa0075-500x500.webp",
+          "phash": "1011000001001011110011011011010010001111000010110111001011110000",
+          "width": 375,
+          "height": 500,
+          "sha256": "206670f201f62585a7ad100e9f65e6a935ff1d8f37b2623f51013bc3af79b680"
+        }
+      ],
+      "split": "base"
+    },
+    {
+      "product_id": "warfarin",
+      "name": "warfarin",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/warfarin/91TU2mok4TL._AC_UF1000,1000_QL80_.jpg",
+          "phash": "1100110011101100000110101110000100011111111100001000100111110000",
+          "width": 1000,
+          "height": 594,
+          "sha256": "22c7e634e3a98e1e509561f1fbf092718aaf82ee1c1b3309bd7803882cb09909"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/warfarin/images.jpeg",
+          "phash": "1011111100110110111000100010001011001000110110001110100011011000",
+          "width": 406,
+          "height": 492,
+          "sha256": "b70d02563e7034dd0470f114550a3f4a683d75dc004ae28600d93cfbab1059c2"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/warfarin/images2.jpeg",
+          "phash": "1100110011100110101110011000011100011110000011001001100100001111",
+          "width": 349,
+          "height": 207,
+          "sha256": "9dd8153d1a01e92559f3811ad78ad64ed3eaaf85694c0c21644ffe0484de47ce"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/warfarin/images3.jpeg",
+          "phash": "1111101010000101010010110110101011000001000111110111100010010001",
+          "width": 447,
+          "height": 447,
+          "sha256": "a88cfb9ccfe38649976dea71c966111e454b075b8168eb89cc842877f223a879"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/warfarin/images4.jpeg",
+          "phash": "1100111011100111101100010001100110010011001100000110110011000011",
+          "width": 447,
+          "height": 447,
+          "sha256": "827f26897825bb503b6c08865ed60639e570db4a0a4db03c4ed6542255a8a63a"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/warfarin/images5.jpeg",
+          "phash": "1011111111010010110000000010010010000001011011010011111110010011",
+          "width": 500,
+          "height": 500,
+          "sha256": "2e3c9c6a036a7b884c57cdb3c7e0944df7d403218864fd4d1c9e2a5f801e7241"
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "product_id": "zolpidem",
+      "name": "zolpidem",
+      "strength": "",
+      "pack_type": "strip/box",
+      "images": [
+        {
+          "path": "data/raw/medicine_strip/medicine-images/zolpidem/images.jpeg",
+          "phash": "1111010000101101010100100000111111100100001110101100001110011010",
+          "width": 375,
+          "height": 500,
+          "sha256": "fb94f6fbb7c43b2d6ee6661ac3b54209d792834dc78cf3df2ef2aad992162f4d"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/zolpidem/images2.jpeg",
+          "phash": "1010101110011101110100000110001010001110100101010111100011001010",
+          "width": 447,
+          "height": 447,
+          "sha256": "adb908d1e8b963ebc5c9c944a646ffdf2c6741f67a36950f17bc0a27585a39e9"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/zolpidem/images3.jpeg",
+          "phash": "1100001100011111001110000100001100011111001100001110011010111100",
+          "width": 447,
+          "height": 447,
+          "sha256": "a79cd3f007ff60ee425739d69311453c36221159c3a9846fa2f05f0be04427cb"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/zolpidem/images4.jpeg",
+          "phash": "1110010001001001110011111010110010010011100100111001100110010010",
+          "width": 494,
+          "height": 619,
+          "sha256": "05203868f2f7643981c2481807ee4a2790c0e6f0fb7b5bb1e2b527506bab7629"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/zolpidem/images5.jpeg",
+          "phash": "1110101010101010111001110001011110011000011000011001000101100101",
+          "width": 494,
+          "height": 619,
+          "sha256": "d5170adc7e2e3a032da7c72b72e9c43d1d0b2615964db637950133403df31b83"
+        },
+        {
+          "path": "data/raw/medicine_strip/medicine-images/zolpidem/images6.jpeg",
+          "phash": "1011111001101000110000011001011100111010011010000001110010011110",
+          "width": 400,
+          "height": 400,
+          "sha256": "546b87530ffbc2e1e9707ef7d0de0dd5cb49fc4c28ae77d9db9561820fe82ab7"
+        }
+      ],
+      "split": "base"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "intercept": -1.2,
+  "weights": {
+    "visual_risk": 0.234777,
+    "knn_risk": 0.431182,
+    "anomaly_score": 0.458727,
+    "ocr_mismatch": 0.044004,
+    "margin_risk": 0.0
+  },
+  "thresholds": {
+    "refer": 0.3,
+    "strong": 0.7
+  },
+  "calibrated_on": "validation products (120 genuine+simulated rows)",
+  "constraint": "weights clipped at 0; intercept capped at -1.2 so a zero-risk pack is not flagged"
+}

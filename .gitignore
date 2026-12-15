@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/raw/
+data/processed/embedding_cache*
+tests/_tmp_catalogue.json
+*.pyc
+models/*.onnx
+reports/*.log
+*.zip

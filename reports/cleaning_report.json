@@ -1,0 +1,34 @@
+{
+  "products_enrolled": 1063,
+  "products_by_source": {
+    "medicine-strip-dataset (Kaggle, MIT)": 71,
+    "italian-otc-medicines (Hugging Face, Apache-2.0)": 688,
+    "tunisian-medicine-boxes (Hugging Face, MIT)": 304
+  },
+  "images_kept_after_cleaning": 1306,
+  "images_rejected": {
+    "too_blurry": 132,
+    "near_duplicate": 85,
+    "exact_duplicate": 10,
+    "corrupt": 5
+  },
+  "cleaning_steps": [
+    "decode validation",
+    "minimum dimension 100px",
+    "aspect ratio check",
+    "exact duplicate removal (MD5)",
+    "near-duplicate removal (perceptual hash)",
+    "blur rejection (Laplacian variance < 10)",
+    "EXIF/GPS stripped on load",
+    "name normalisation + strength extraction"
+  ],
+  "embedding_backend": "dinov2-vits14-onnx+trained-head-833321d8",
+  "tunisian_render_recheck": {
+    "note": "flat white-background renders have naturally low Laplacian variance; rechecked with threshold 2 instead of 10",
+    "added": 137,
+    "still_rejected": {
+      "too_blurry": 3,
+      "near_duplicate": 56
+    }
+  }
+}

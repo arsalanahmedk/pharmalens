@@ -1,0 +1,305 @@
+{
+  "source": "medicine strip dataset (Amir Br, Kaggle, MIT licence)",
+  "source_url": "https://www.kaggle.com/datasets/amirbr/medicine-strip-dataset",
+  "archive_mb": 49.65,
+  "archive_sha256": "0b651214f215f31d8e69ef3dc7d825158067e0d2fcfe4c1e64915994223e100c",
+  "class_folders": 71,
+  "classes": {
+    "(r)-pregabalin": {
+      "files": 7,
+      "distinct_kept": 7
+    },
+    "acetaminophen": {
+      "files": 5,
+      "distinct_kept": 5
+    },
+    "alendronate": {
+      "files": 7,
+      "distinct_kept": 7
+    },
+    "allopurinol": {
+      "files": 4,
+      "distinct_kept": 4
+    },
+    "amlodipine": {
+      "files": 6,
+      "distinct_kept": 6
+    },
+    "antibacterial agent": {
+      "files": 2,
+      "distinct_kept": 2
+    },
+    "atenolol": {
+      "files": 4,
+      "distinct_kept": 4
+    },
+    "bupropion hydrochloride": {
+      "files": 6,
+      "distinct_kept": 5
+    },
+    "carboplatin": {
+      "files": 5,
+      "distinct_kept": 5
+    },
+    "carvedilol": {
+      "files": 6,
+      "distinct_kept": 6
+    },
+    "celestone": {
+      "files": 6,
+      "distinct_kept": 6
+    },
+    "cisatracurium besylate": {
+      "files": 6,
+      "distinct_kept": 6
+    },
+    "citalopram": {
+      "files": 7,
+      "distinct_kept": 7
+    },
+    "cyclosporine": {
+      "files": 2,
+      "distinct_kept": 2
+    },
+    "dabigatran etexilate": {
+      "files": 7,
+      "distinct_kept": 7
+    },
+    "diltiazem": {
+      "files": 6,
+      "distinct_kept": 6
+    },
+    "dl-methotrexate": {
+      "files": 5,
+      "distinct_kept": 4
+    },
+    "enalapril maleate": {
+      "files": 6,
+      "distinct_kept": 5
+    },
+    "ezetimibe": {
+      "files": 5,
+      "distinct_kept": 5
+    },
+    "fentanyl": {
+      "files": 3,
+      "distinct_kept": 2
+    },
+    "fexofenadine": {
+      "files": 6,
+      "distinct_kept": 5
+    },
+    "fluoxetine": {
+      "files": 6,
+      "distinct_kept": 6
+    },
+    "fluticasone": {
+      "files": 4,
+      "distinct_kept": 4
+    },
+    "folic acid": {
+      "files": 5,
+      "distinct_kept": 5
+    },
+    "furosemide": {
+      "files": 7,
+      "distinct_kept": 7
+    },
+    "hydrochlorothiazide": {
+      "files": 6,
+      "distinct_kept": 6
+    },
+    "irbesartan": {
+      "files": 5,
+      "distinct_kept": 5
+    },
+    "iso misoprostol": {
+      "files": 5,
+      "distinct_kept": 5
+    },
+    "isosorbide mononitrate": {
+      "files": 4,
+      "distinct_kept": 4
+    },
+    "lansoprazole": {
+      "files": 6,
+      "distinct_kept": 6
+    },
+    "latanoprost": {
+      "files": 4,
+      "distinct_kept": 4
+    },
+    "levothyroxine sodium": {
+      "files": 6,
+      "distinct_kept": 6
+    },
+    "loperamide hydrochloride": {
+      "files": 5,
+      "distinct_kept": 5
+    },
+    "loratadine": {
+      "files": 3,
+      "distinct_kept": 3
+    },
+    "lorazepam": {
+      "files": 6,
+      "distinct_kept": 6
+    },
+    "losartan": {
+      "files": 6,
+      "distinct_kept": 6
+    },
+    "magnesium sulfate": {
+      "files": 5,
+      "distinct_kept": 5
+    },
+    "meloxicam": {
+      "files": 3,
+      "distinct_kept": 3
+    },
+    "metformin": {
+      "files": 6,
+      "distinct_kept": 6
+    },
+    "metoclopramide": {
+      "files": 6,
+      "distinct_kept": 6
+    },
+    "metoprolol": {
+      "files": 6,
+      "distinct_kept": 5
+    },
+    "metronidazole": {
+      "files": 5,
+      "distinct_kept": 5
+    },
+    "mulfasin": {
+      "files": 4,
+      "distinct_kept": 4
+    },
+    "ofloxacin": {
+      "files": 6,
+      "distinct_kept": 6
+    },
+    "omeprazole": {
+      "files": 6,
+      "distinct_kept": 6
+    },
+    "ondansetron": {
+      "files": 3,
+      "distinct_kept": 3
+    },
+    "oxazepam": {
+      "files": 5,
+      "distinct_kept": 5
+    },
+    "oxybutynin chloride": {
+      "files": 4,
+      "distinct_kept": 4
+    },
+    "pantoprazole": {
+      "files": 6,
+      "distinct_kept": 5
+    },
+    "paracetamol": {
+      "files": 7,
+      "distinct_kept": 7
+    },
+    "potassium chloride": {
+      "files": 4,
+      "distinct_kept": 4
+    },
+    "prednisone": {
+      "files": 6,
+      "distinct_kept": 6
+    },
+    "prochlorperazine maleate": {
+      "files": 5,
+      "distinct_kept": 5
+    },
+    "propranolol hydrochloride": {
+      "files": 4,
+      "distinct_kept": 4
+    },
+    "ramipril": {
+      "files": 1,
+      "distinct_kept": 1
+    },
+    "risedronic acid": {
+      "files": 5,
+      "distinct_kept": 4
+    },
+    "rofecoxib": {
+      "files": 3,
+      "distinct_kept": 3
+    },
+    "rosiglitazone maleate": {
+      "files": 2,
+      "distinct_kept": 2
+    },
+    "rosuvastatin": {
+      "files": 3,
+      "distinct_kept": 2
+    },
+    "rosuvastatin calcium": {
+      "files": 4,
+      "distinct_kept": 3
+    },
+    "sodium chloride": {
+      "files": 5,
+      "distinct_kept": 5
+    },
+    "sodium citrate": {
+      "files": 3,
+      "distinct_kept": 3
+    },
+    "spironolactone": {
+      "files": 6,
+      "distinct_kept": 6
+    },
+    "tacrolimus": {
+      "files": 4,
+      "distinct_kept": 4
+    },
+    "terbinafine hydrochloride": {
+      "files": 5,
+      "distinct_kept": 5
+    },
+    "ticagrelor": {
+      "files": 6,
+      "distinct_kept": 6
+    },
+    "venlafaxine": {
+      "files": 5,
+      "distinct_kept": 5
+    },
+    "verapamil hydrochloride": {
+      "files": 5,
+      "distinct_kept": 5
+    },
+    "vitamin b12": {
+      "files": 5,
+      "distinct_kept": 5
+    },
+    "warfarin": {
+      "files": 6,
+      "distinct_kept": 6
+    },
+    "zolpidem": {
+      "files": 6,
+      "distinct_kept": 6
+    }
+  },
+  "usable_products": 47,
+  "images_selected": 267,
+  "split_products": {
+    "validation": 10,
+    "test": 9,
+    "base": 28
+  },
+  "split_images": {
+    "validation": 60,
+    "test": 50,
+    "base": 157
+  }
+}

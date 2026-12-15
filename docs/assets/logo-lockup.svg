@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 300" role="img" aria-label="PharmaLens">
+  <rect width="980" height="300" rx="36" fill="#0b1220"/>
+  <g transform="translate(52,52) scale(0.3828)">
+    <circle cx="256" cy="256" r="148" fill="none" stroke="#2dd4bf" stroke-width="36"/>
+    <circle cx="256" cy="256" r="148" fill="none" stroke="#0b1220" stroke-width="40"
+            stroke-dasharray="0 870 60 1000" transform="rotate(-38 256 256)"/>
+    <circle cx="366" cy="146" r="17" fill="#2dd4bf"/>
+    <rect x="228" y="176" width="56" height="160" rx="14" fill="#e8eef7"/>
+    <rect x="176" y="228" width="160" height="56" rx="14" fill="#e8eef7"/>
+  </g>
+  <text x="300" y="152" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="84"
+        font-weight="700" letter-spacing="-2" fill="#e8eef7">Pharma<tspan fill="#2dd4bf">Lens</tspan></text>
+  <text x="304" y="208" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="29"
+        fill="#9fb0c3">Few-shot medicine pack recognition &amp; screening</text>
+</svg>

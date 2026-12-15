@@ -1,0 +1,9 @@
+{
+  "base_products": 28,
+  "episodes": 300,
+  "way": 10,
+  "shots": 3,
+  "validation_top1_seeded": 0.76,
+  "validation_top1_trained": 0.8367,
+  "saved": true
+}
