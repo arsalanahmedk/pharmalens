@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: pharmalens
+    runtime: docker
+    plan: free
+    healthCheckPath: /health

@@ -9,5 +9,7 @@ COPY static ./static
 COPY scripts ./scripts
 COPY models ./models
 COPY data/catalogue.json ./data/catalogue.json
+# Model weights are not stored in git; fetch them at image build time.
+RUN python scripts/download_models.py
 EXPOSE 8000
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
