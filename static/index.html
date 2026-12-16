@@ -369,6 +369,89 @@ footer .cta-row{margin:40px 0 76px}
   background-size:10px 10px;-webkit-background-clip:text;background-clip:text;user-select:none}
 @media(max-width:900px){footer{padding:64px 24px 0}}
 
+
+/* ---- delight layer: tilt / scan stamp / dock / magnetic / crosshair ---- */
+body{padding-bottom:104px}
+.hero{cursor:crosshair}
+.crosshair-x,.crosshair-y{position:absolute;z-index:0;pointer-events:none;opacity:0;transition:opacity .3s var(--ease)}
+.crosshair-x{left:0;right:0;height:1px;background:repeating-linear-gradient(90deg,rgba(217,45,32,.35) 0 8px,transparent 8px 16px)}
+.crosshair-y{top:0;bottom:0;width:1px;background:repeating-linear-gradient(180deg,rgba(217,45,32,.35) 0 8px,transparent 8px 16px)}
+.hero.cross-on .crosshair-x,.hero.cross-on .crosshair-y{opacity:1}
+.scanner{perspective:1100px}
+.scan-frame{transform-style:preserve-3d;will-change:transform}
+.scan-glare{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .35s var(--ease);
+  background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.55),transparent 62%)}
+.scanner.tilting .scan-glare{opacity:1}
+.orbit-chip{translate:var(--px,0px) var(--py,0px)}
+.scan-run{display:flex;justify-content:center;margin-top:26px}
+.btn-scan{appearance:none;cursor:pointer;background:#fff;border:1px solid var(--line-bright);color:var(--ink);
+  font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  border-radius:999px;padding:12px 22px;min-height:44px;transition:border-color .25s var(--ease),color .25s var(--ease),transform .16s var(--ease)}
+.btn-scan:hover{border-color:var(--red);color:var(--red-dark)}
+.btn-scan:active{transform:scale(.97)}
+.btn-scan .tri{color:var(--red)}
+.stamp{position:absolute;right:18px;bottom:64px;z-index:5;pointer-events:none;
+  font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--red-dark);border:3px solid var(--red);border-radius:8px;padding:8px 14px;
+  background:rgba(253,236,234,.55);opacity:0;transform:rotate(-10deg) scale(2.1)}
+.scanner.scanning .scanline{animation:scanFast .62s var(--ease) 2 alternate}
+@keyframes scanFast{from{top:4%}to{top:94%}}
+.scanner.scanning .corner{transition:transform .28s var(--ease)}
+.scanner.scanning .corner.tl{transform:translate(7px,7px)}
+.scanner.scanning .corner.tr{transform:translate(-7px,7px)}
+.scanner.scanning .corner.bl{transform:translate(7px,-7px)}
+.scanner.scanning .corner.br{transform:translate(-7px,-7px)}
+.scanner.scanning .stamp{animation:stampIn .42s cubic-bezier(.2,1.6,.36,1) .95s forwards}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-16deg) scale(2.1)}
+  60%{opacity:1;transform:rotate(-8deg) scale(.94)}
+  100%{opacity:1;transform:rotate(-9deg) scale(1)}}
+.scanner.stamp-fade .stamp{transition:opacity .6s var(--ease);opacity:0!important}
+/* magnetic CTAs: JS sets translate, :active scale still applies */
+.magnetic{translate:var(--mag-x,0px) var(--mag-y,0px)}
+/* result decision stamp-in */
+.decision.stamp-in{animation:decisionStamp .5s cubic-bezier(.2,1.4,.36,1)}
+@keyframes decisionStamp{0%{transform:scale(1.14) rotate(-1.6deg);opacity:.4}
+  55%{transform:scale(.985) rotate(.4deg);opacity:1}
+  100%{transform:scale(1) rotate(0);opacity:1}}
+/* heading italic underline draw on reveal */
+h1 .it,h2 .it,footer .big .it{padding-bottom:.07em;
+  background-image:linear-gradient(var(--red),var(--red));background-repeat:no-repeat;
+  background-position:0 100%;background-size:0% 3px;transition:background-size .9s var(--ease) .35s}
+h1.in .it,h2.in .it,footer .big.in .it{background-size:100% 3px}
+/* footer reverse marquee with edge fade */
+.foot-strip{overflow:hidden;margin-top:34px;padding:14px 0;border-top:1px solid var(--line);
+  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.foot-strip-track{display:flex;width:max-content;animation:marqueeRev 40s linear infinite}
+.foot-strip:hover .foot-strip-track{animation-play-state:paused}
+@keyframes marqueeRev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.foot-strip-track span{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--grey-dim);white-space:nowrap;padding-right:22px;line-height:1.7}
+.foot-strip-track b{color:var(--red)}
+/* Magic UI Dock */
+.dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:250;
+  display:flex;align-items:flex-end;gap:4px;padding:8px 10px;border-radius:22px;
+  background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.5);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);
+  border:1px solid var(--line);box-shadow:0 22px 50px rgba(17,17,17,.16)}
+.dock a{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;
+  text-decoration:none;color:var(--grey);padding:7px 12px 9px;border-radius:15px;
+  font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  transform-origin:50% 100%;transition:color .25s var(--ease),background .25s var(--ease)}
+.dock a svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dock a:hover{color:var(--red-dark);background:var(--red-wash)}
+.dock a::after{content:"";position:absolute;bottom:3px;left:50%;transform:translateX(-50%) scale(0);
+  width:5px;height:5px;border-radius:50%;background:var(--red);transition:transform .3s var(--ease)}
+.dock a.active{color:var(--red-dark)}
+.dock a.active::after{transform:translateX(-50%) scale(1)}
+@media(max-width:560px){
+  body{padding-bottom:92px}
+  .dock{bottom:12px;padding:6px 6px;border-radius:19px;max-width:calc(100vw - 20px)}
+  .dock a{padding:7px 9px 9px}
+  .dock a .dock-lab{display:none}
+  .stamp{font-size:12.5px;right:12px;bottom:56px}
+}
+
 /* ---- reveals (Magic UI Blur Fade via Motion) ---- */
 html.js .reveal{opacity:0;transform:translateY(24px);filter:blur(6px)}
 html.js .reveal.in{opacity:1;transform:none;filter:none;
@@ -387,7 +470,10 @@ html.js .reveal.in{opacity:1;transform:none;filter:none;
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
   html.js .reveal{opacity:1;transform:none;filter:none}
-  .strip-track,.scanline,.orbit-chip{animation:none}
+  .strip-track,.scanline,.orbit-chip,.foot-strip-track{animation:none}
+  .hero{cursor:auto}.crosshair-x,.crosshair-y{display:none}
+  .stamp{display:none}.decision.stamp-in{animation:none}
+  h1 .it,h2 .it,footer .big .it{transition:none;background-size:100% 3px}
 }
 </style>
 </head>
@@ -416,6 +502,7 @@ html.js .reveal.in{opacity:1;transform:none;filter:none;
   <!-- LANDING -->
   <div class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
+    <div class="crosshair-x" aria-hidden="true"></div><div class="crosshair-y" aria-hidden="true"></div>
     <div class="hero-grid">
       <div>
         <span class="badge reveal"><span class="cross">✚</span><span class="grad">Rx · Medicine pack screening</span></span>
@@ -424,11 +511,11 @@ html.js .reveal.in{opacity:1;transform:none;filter:none;
         <p class="lede reveal">Few-shot recognition and counterfeit screening of medicine packaging from <b>one smartphone photo</b>.
           PharmaLens returns a Top-5 match and a suspicion score — it <b>never declares a pack genuine</b>.</p>
         <div class="cta-row reveal">
-          <a class="btn btn-primary" href="#tool">Screen a pack <span class="arr">→</span></a>
+          <a class="btn btn-primary magnetic" href="#tool">Screen a pack <span class="arr">→</span></a>
           <a class="btn btn-ghost" href="#pipeline">How it works</a>
         </div>
       </div>
-      <div class="scanner reveal" aria-hidden="true">
+      <div class="scanner reveal" id="scanner">
         <div class="scan-frame">
           <span class="corner tl"></span><span class="corner tr"></span>
           <span class="corner bl"></span><span class="corner br"></span>
@@ -441,12 +528,15 @@ html.js .reveal.in{opacity:1;transform:none;filter:none;
               <span>STRENGTH <b>500mg</b></span><span>PACK <b>BOX</b></span>
             </div>
             <div class="scanline"></div>
+            <div class="stamp" aria-hidden="true">Demo scan ✚</div>
           </div>
+          <div class="scan-glare" aria-hidden="true"></div>
         </div>
         <span class="orbit-chip chip-1"><span class="dot">✚</span> DINOv2</span>
         <span class="orbit-chip chip-2"><span class="dot">✚</span> OCR check</span>
         <span class="orbit-chip chip-3"><span class="dot">✚</span> Top-5 match</span>
         <span class="orbit-chip chip-4"><span class="dot">✚</span> 1,063 products</span>
+        <div class="scan-run"><button class="btn-scan" id="scanBtn" type="button"><span class="tri">▶</span> Run scan</button></div>
       </div>
     </div>
     <div class="stats reveal" aria-label="Headline numbers">
@@ -597,7 +687,7 @@ html.js .reveal.in{opacity:1;transform:none;filter:none;
     <p class="kicker reveal"><span class="slashes">//</span> PharmaLens</p>
     <p class="big reveal">Screen the pack before it reaches the <span class="it">patient.</span></p>
     <div class="cta-row reveal">
-      <a class="btn btn-primary" href="#tool">Screen a pack <span class="arr">→</span></a>
+      <a class="btn btn-primary magnetic" href="#tool">Screen a pack <span class="arr">→</span></a>
       <a class="btn btn-ghost" href="#catalogue-section">Browse catalogue</a>
     </div>
     <div class="foot-links">
@@ -611,9 +701,20 @@ html.js .reveal.in{opacity:1;transform:none;filter:none;
       <span>PharmaLens — medicine pack screening</span>
       <span>DINOv2 · RapidOCR · FastAPI</span>
     </div>
+    <div class="foot-strip" aria-hidden="true"><div class="foot-strip-track" id="footMarquee"></div></div>
     <div class="wordmark" aria-hidden="true">PHARMALENS</div>
   </footer>
 </div>
+
+
+<!-- Magic UI Dock -->
+<nav class="dock" id="dock" aria-label="Quick navigation">
+  <a href="#tool" data-dock="tool"><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M4 12h16"/></svg><span class="dock-lab">Tool</span></a>
+  <a href="#pipeline" data-dock="pipeline"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M7.2 7.2 10.4 16M16.8 7.2 13.6 16M7.4 6h9.2"/></svg><span class="dock-lab">How</span></a>
+  <a href="#catalogue-section" data-dock="catalogue-section"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 11h6M9 15h6"/></svg><span class="dock-lab">Catalogue</span></a>
+  <a href="#responsible" data-dock="responsible"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/><path d="M12 8v6M9 11h6"/></svg><span class="dock-lab">Responsible</span></a>
+  <a href="#top" data-dock="top"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span class="dock-lab">Top</span></a>
+</nav>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@15.0.3/dist/motion.js"></script>
 <script>
@@ -793,6 +894,109 @@ refresh();
     }),{threshold:.12});
     reveals.forEach(el=>io.observe(el));
   }
+
+  /* ---------- delight layer ---------- */
+  const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  /* footer reverse marquee */
+  const fseq='Screen first <b>✚</b> Pharmacist decides <b>✚</b> Score is a signal <b>✚</b> Never proof of genuine <b>✚</b> ';
+  const fhalf=Array(4).fill(`<span>${fseq}</span>`).join('');
+  $('footMarquee').innerHTML=fhalf+fhalf;
+
+  /* hero crosshair + scanner tilt/parallax/glare */
+  const hero=document.querySelector('.hero'),scanner=$('scanner'),
+        frame=scanner.querySelector('.scan-frame'),
+        chips=[...scanner.querySelectorAll('.orbit-chip')],
+        depths=[10,16,22,13];
+  if(finePointer&&!reduced){
+    hero.addEventListener('pointermove',e=>{
+      const r=hero.getBoundingClientRect();
+      hero.querySelector('.crosshair-x').style.top=(e.clientY-r.top)+'px';
+      hero.querySelector('.crosshair-y').style.left=(e.clientX-r.left)+'px';
+      hero.classList.add('cross-on');
+    });
+    hero.addEventListener('pointerleave',()=>hero.classList.remove('cross-on'));
+    let raf=null;
+    scanner.addEventListener('pointermove',e=>{
+      const r=scanner.getBoundingClientRect();
+      const nx=(e.clientX-r.left)/r.width-.5, ny=(e.clientY-r.top)/r.height-.5;
+      if(raf)cancelAnimationFrame(raf);
+      raf=requestAnimationFrame(()=>{
+        scanner.classList.add('tilting');
+        frame.style.transition='transform .18s cubic-bezier(0.23,1,0.32,1)';
+        frame.style.transform=`rotateX(${(-ny*6).toFixed(2)}deg) rotateY(${(nx*6).toFixed(2)}deg)`;
+        frame.style.setProperty('--gx',((nx+.5)*100)+'%');
+        frame.style.setProperty('--gy',((ny+.5)*100)+'%');
+        chips.forEach((c,i)=>{
+          c.style.setProperty('--px',(-nx*depths[i]).toFixed(1)+'px');
+          c.style.setProperty('--py',(-ny*depths[i]).toFixed(1)+'px');
+        });
+      });
+    });
+    scanner.addEventListener('pointerleave',()=>{
+      scanner.classList.remove('tilting');
+      frame.style.transition='transform .7s cubic-bezier(0.23,1,0.32,1)';
+      frame.style.transform='rotateX(0deg) rotateY(0deg)';
+      chips.forEach(c=>{c.style.setProperty('--px','0px');c.style.setProperty('--py','0px');});
+    });
+  }
+
+  /* demo scan stamp (visual only, honest label) */
+  let scanTimers=[];
+  $('scanBtn').addEventListener('click',()=>{
+    scanTimers.forEach(clearTimeout);scanTimers=[];
+    scanner.classList.remove('scanning','stamp-fade');
+    void scanner.offsetWidth; /* restart animations */
+    scanner.classList.add('scanning');
+    scanTimers.push(setTimeout(()=>scanner.classList.add('stamp-fade'),3400));
+    scanTimers.push(setTimeout(()=>scanner.classList.remove('scanning','stamp-fade'),4100));
+  });
+
+  /* magnetic primary CTAs */
+  if(finePointer&&!reduced){
+    document.querySelectorAll('.magnetic').forEach(btn=>{
+      btn.addEventListener('pointermove',e=>{
+        const r=btn.getBoundingClientRect();
+        const dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2);
+        btn.style.setProperty('--mag-x',Math.max(-6,Math.min(6,dx*.18)).toFixed(1)+'px');
+        btn.style.setProperty('--mag-y',Math.max(-4,Math.min(4,dy*.28)).toFixed(1)+'px');
+      });
+      btn.addEventListener('pointerleave',()=>{
+        btn.style.setProperty('--mag-x','0px');btn.style.setProperty('--mag-y','0px');
+      });
+    });
+  }
+
+  /* dock magnification + active section dot */
+  const dock=$('dock'),dockItems=[...dock.querySelectorAll('a')];
+  if(finePointer&&!reduced){
+    dock.addEventListener('pointermove',e=>{
+      dockItems.forEach(a=>{
+        const r=a.getBoundingClientRect(),cx=r.left+r.width/2;
+        const d=Math.abs(e.clientX-cx);
+        const s=1+Math.max(0,1-d/110)*.32;
+        a.style.transform=`scale(${s.toFixed(3)})`;
+      });
+    });
+    dock.addEventListener('pointerleave',()=>dockItems.forEach(a=>a.style.transform=''));
+  }
+  const dockIO=new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting){
+      dockItems.forEach(a=>a.classList.toggle('active',a.dataset.dock===en.target.id));
+    }
+  }),{rootMargin:'-38% 0px -52% 0px'});
+  ['tool','pipeline','catalogue-section','responsible'].forEach(id=>{
+    const el=$(id);if(el)dockIO.observe(el);
+  });
+
+  /* result decision stamp-in (observe existing render, logic untouched) */
+  const decisionEl=$('decision');
+  new MutationObserver(()=>{
+    if(decisionEl.textContent.trim()&&!decisionEl.classList.contains('stamp-in')){
+      decisionEl.classList.add('stamp-in');
+      setTimeout(()=>decisionEl.classList.remove('stamp-in'),650);
+    }
+  }).observe(decisionEl,{attributes:true,attributeFilter:['class'],childList:true,characterData:true,subtree:true});
 })();
 </script>
 </body>
