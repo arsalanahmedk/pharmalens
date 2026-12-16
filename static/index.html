@@ -91,7 +91,7 @@ nav.main a:hover{color:var(--text)}
 @keyframes shimmer{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
 .btn-ghost{background:transparent;color:var(--text);border-color:var(--line-bright)}
 .btn-ghost:hover{border-color:#737373;background:var(--panel)}
-.btn:disabled{opacity:.5;cursor:wait}
+.btn:disabled{opacity:.38;cursor:not-allowed;filter:saturate(.4)}
 .btn-small{padding:11px 20px;min-height:46px;font-size:14px}
 .btn-cta{padding:10px 20px;min-height:42px;font-size:14px}
 
@@ -181,7 +181,13 @@ input,select{width:100%;background:var(--input);border:1px solid var(--line);col
   transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
 input:focus,select:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 3px var(--lime-dim)}
 input::placeholder{color:#8A8A8A}
-input[type=file]{padding:11px 15px;color:var(--grey)}
+input[type=file]{padding:11px 15px;color:var(--grey);color-scheme:dark}
+input[type=file]::file-selector-button{background:#1C1C1C;color:#F5F5F5;border:1px solid #333;border-radius:8px;padding:8px 14px;margin-right:12px;font:inherit;font-size:13px;cursor:pointer}
+input[type=file]::file-selector-button:hover{border-color:var(--lime);color:var(--lime)}
+*{scrollbar-color:#333 #0A0A0A}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0A0A0A}
+::-webkit-scrollbar-thumb{background:#2E2E2E;border-radius:99px;border:2px solid #0A0A0A}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:560px){.row{grid-template-columns:1fr}}
 .enrol-actions{margin-top:24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
