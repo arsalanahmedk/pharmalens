@@ -1,1003 +1,240 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PharmaLens — Medicine Pack Screening</title>
-<meta name="description" content="Few-shot recognition and counterfeit screening of medicine packaging from one smartphone photo: DINOv2 prototypes, OCR verification and print-anomaly checks.">
-<link rel="icon" type="image/svg+xml" href="/static/logo.svg">
-<link rel="apple-touch-icon" href="/static/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');</script>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PharmaLens — Medicine Pack Screening</title><link rel="icon" href="/static/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* =====================================================================
-   PharmaLens — ONE theme: "Swiss pharmacy editorial meets scanner lab"
-   Paper white + ink black + one signal red. Every reference pattern is
-   recoloured into this system: aakashmehra pill nav / orbit chips /
-   dotted wordmark, Watermelon mono labels + hairline column + bento,
-   Magic UI marquee / border beam / spotlight / ticker / shimmer,
-   Motion blur-fade, Emil easing, Apple whitespace + translucency.
-   ===================================================================== */
-:root{
-  --paper:#FAFAF7; --card:#FFFFFF; --wash:#F3F1EA; --input:#FFFFFF;
-  --ink:#111111; --grey:#5F5A52; --grey-dim:#6E675D;
-  --line:#E4E0D4; --line-bright:#CFC9B8;
-  --red:#D92D20; --red-bright:#E63A2E; --red-dark:#B42318; --red-wash:#FDECEA;
-  --green:#137333; --green-bg:#E6F4EA; --amber:#8A5A00; --amber-bg:#FEF3C7;
-  --stop:#7A1F16; --stop-bg:#FDECEA;
-  --ease:cubic-bezier(0.23,1,0.32,1);
-  --display:"Archivo",Inter,-apple-system,"Segoe UI",sans-serif;
-  --serif:"Fraunces",Georgia,"Times New Roman",serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --shadow:0 24px 60px rgba(17,17,17,.08),0 4px 16px rgba(17,17,17,.05);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;overflow-x:hidden;
-  -webkit-font-smoothing:antialiased}
-::selection{background:var(--red);color:#fff}
-a{color:inherit}
-#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:var(--red);transform-origin:0 50%}
-:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-*{scrollbar-color:#CFC9B8 #FAFAF7}
-::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-track{background:var(--paper)}
-::-webkit-scrollbar-thumb{background:#CFC9B8;border-radius:99px;border:2px solid var(--paper)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+:root{--bg:#faf6ee;--bg2:#f3ecdc;--panel:#fffdf8;--panel2:#f6efe0;--line:#e3d7bd;--ink:#1c2b21;--mut:#5c6b5e;--green:#175c3a;--green2:#0f3d27;--mint:#2e7d52;--brass:#b08d57;--brass2:#8f6f3e;--amber:#b45309;--red:#b91c1c;--ease:cubic-bezier(.23,1,.32,1);--shadow:0 18px 45px rgba(80,64,32,.13),0 3px 10px rgba(80,64,32,.08)}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(900px 560px at 88% -8%,rgba(176,141,87,.22),transparent 60%),radial-gradient(760px 520px at -12% 26%,rgba(23,92,58,.12),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(143,111,62,.13) 1px,transparent 1.4px);background-size:26px 26px;mask-image:radial-gradient(82% 58% at 50% 0,#000,transparent);pointer-events:none}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green),var(--brass));width:0;z-index:50}
+.wrap{max-width:1180px;margin:auto;padding:0 22px 90px;position:relative}
+header{position:sticky;top:14px;z-index:40;display:flex;align-items:center;gap:18px;padding:10px 14px;margin-top:14px;background:rgba(255,253,248,.86);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow)}
+.logo{display:flex;align-items:center;gap:10px;color:var(--green2);text-decoration:none;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:22px}.logo img{width:34px;height:34px;border-radius:9px}.logo span{color:var(--brass2)}
+nav.main{display:flex;gap:4px;margin-left:auto}nav.main a{color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;padding:8px 13px;border-radius:999px;transition:.25s var(--ease)}nav.main a:hover{color:var(--green2);background:var(--panel2)}
+.health{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;color:var(--green);border:1px solid var(--line);background:var(--panel2);padding:7px 11px;border-radius:999px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 22px;transition:transform .2s var(--ease),box-shadow .2s var(--ease);font-size:15px;font-family:Inter,system-ui,sans-serif}
+.btn:active{transform:scale(.97)}.btn-primary{background:linear-gradient(135deg,var(--green),var(--green2));color:#fdf8ec;box-shadow:0 12px 28px rgba(23,92,58,.3)}
+.btn-primary:hover{transform:translateY(-2px)}.btn-ghost{background:var(--panel);color:var(--green2);border:1px solid var(--line);box-shadow:0 4px 14px rgba(80,64,32,.08)}
+.btn-small{padding:10px 16px;font-size:14px}.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:72px 0 46px}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--panel);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;color:var(--green);box-shadow:0 4px 14px rgba(80,64,32,.07)}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(46px,6.2vw,76px);line-height:1.02;letter-spacing:-.01em;margin:20px 0;color:var(--green2)}
+h1 .grad{background:linear-gradient(92deg,var(--green),var(--mint) 55%,var(--brass2));-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+.lede{color:var(--mut);font-size:18px;line-height:1.65;max-width:560px}.lede b{color:var(--ink)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:38px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}.stat .num{font-family:Fraunces,Georgia,serif;font-size:29px;font-weight:700;color:var(--green)}.stat .lab{color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.4}
+.scanner{perspective:1100px;position:relative}
+.scan-frame{position:relative;border-radius:30px;padding:26px;background:linear-gradient(160deg,#fffdf8,#f4ecd9);border:1px solid var(--line);transform-style:preserve-3d;transition:transform .5s var(--ease);overflow:hidden;box-shadow:var(--shadow)}
+.scan-frame:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 78%,rgba(176,141,87,.45) 86%,transparent 94%);animation:beam 6s linear infinite;pointer-events:none}
+@keyframes beam{to{transform:rotate(360deg)}}
+.pack{position:relative;background:linear-gradient(155deg,#ffffff,#f7f1e2);color:var(--green2);border:1px solid var(--line);border-radius:20px;padding:28px;transform:translateZ(38px);box-shadow:0 26px 50px rgba(80,64,32,.18)}
+.pack-cross{font-size:30px;color:var(--brass2)}.pack-name{font-family:Fraunces,Georgia,serif;font-size:42px;font-weight:700;line-height:1.05;margin:8px 0}.pack-sub{color:var(--mut);font-weight:600}
+.pack-lines{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px}.pack-lines span{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px}
+.scanline{position:absolute;left:0;right:0;height:3px;background:var(--brass);box-shadow:0 0 18px rgba(176,141,87,.8);top:8%;opacity:0}
+.scanning .scanline{opacity:1;animation:scan 2.6s var(--ease) forwards}@keyframes scan{to{top:90%}}
+.stamp{position:absolute;right:16px;bottom:16px;border:2px solid var(--green);color:var(--green);font-weight:800;padding:5px 10px;border-radius:8px;transform:rotate(-8deg) scale(2);opacity:0;background:rgba(255,253,248,.85)}
+.scanning .stamp{animation:stamp .45s 2.7s var(--ease) forwards}@keyframes stamp{to{opacity:1;transform:rotate(-8deg) scale(1)}}
+.chip{position:absolute;background:rgba(255,253,248,.94);border:1px solid var(--line);color:var(--green);font-weight:700;font-size:13px;padding:8px 13px;border-radius:999px;box-shadow:var(--shadow);animation:float 4.5s ease-in-out infinite;z-index:2}
+.chip-1{top:6%;left:-14px}.chip-2{top:22%;right:-10px;animation-delay:.7s}.chip-3{bottom:24%;left:-18px;animation-delay:1.3s}.chip-4{bottom:7%;right:4%;animation-delay:1.9s}
+@keyframes float{50%{transform:translateY(-9px)}}
+.scan-run{margin-top:18px;text-align:center;position:relative;z-index:2}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:13px 0;margin:10px 0 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:mq 26s linear infinite;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:17px;color:var(--green);white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:64px 0 6px}.kicker{font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--brass2);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);letter-spacing:-.01em;margin:12px 0;color:var(--green2)}.sub{color:var(--mut);line-height:1.65;max-width:680px}
+.tool{margin-top:30px;background:rgba(255,253,248,.82);border:1px solid var(--line);border-radius:28px;padding:28px;backdrop-filter:blur(14px);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.tool:before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0),rgba(176,141,87,.14),transparent 65%);pointer-events:none}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;position:relative}
+h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;margin-bottom:8px;color:var(--green2)}.step{color:var(--brass2);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;margin-right:9px}
+.hint,.small{color:var(--mut);font-size:14px;line-height:1.6}
+.drop{margin-top:18px;border:1.5px dashed rgba(176,141,87,.65);border-radius:20px;padding:24px;text-align:center;background:var(--panel2);transition:.25s var(--ease)}
+.drop.drag{border-color:var(--green);background:rgba(23,92,58,.07);transform:scale(1.01)}
+#preview{display:none;max-width:100%;max-height:280px;border-radius:14px;margin:0 auto 14px}
+.drop-actions,.demo-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.slow-note{display:flex;gap:10px;margin-top:18px;background:rgba(180,83,9,.08);border:1px solid rgba(180,83,9,.3);color:#7c4a12;border-radius:14px;padding:13px 15px;font-size:13.5px;line-height:1.55}
+.result{display:none;margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+.decision{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:20px;padding:15px 18px;border-radius:16px;background:rgba(23,92,58,.09);border:1px solid var(--line);color:var(--green2)}
+.decision.refer{background:rgba(180,83,9,.1)}.decision.do_not_sell{background:rgba(185,28,28,.09)}.decision.abstain{background:var(--panel2)}
+.meter{height:12px;background:#e9dfc9;border-radius:99px;overflow:hidden;margin:10px 0 20px}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),#d97706,var(--red));border-radius:99px;transition:width .9s var(--ease)}
+h4{font-family:Fraunces,Georgia,serif;font-weight:600;margin:18px 0 10px;color:var(--green2)}
+.match{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rank{font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--brass2);font-weight:700}.bar{height:7px;background:#e9dfc9;border-radius:99px;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--brass))}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin-top:16px;font-size:14px}.kv b{color:var(--green)}
+.pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin:8px 6px 0 0;font-size:13px;font-weight:600;color:var(--green2)}
+label{display:block;font-weight:600;font-size:13.5px;margin:15px 0 7px;color:var(--mut)}
+input,select{width:100%;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;font-size:14.5px;outline:none;transition:.2s var(--ease)}
+input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(23,92,58,.16)}select option{color:#111}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.enrol-actions{display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;position:relative;overflow:hidden;transition:transform .35s var(--ease);box-shadow:var(--shadow)}
+.card:hover{transform:translateY(-5px)}.card:before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0),rgba(176,141,87,.16),transparent 65%)}
+.card .cat{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;color:var(--brass2);text-transform:uppercase;letter-spacing:.1em;position:relative}
+.card .icon{width:46px;height:46px;border-radius:14px;background:rgba(23,92,58,.09);border:1px solid var(--line);display:grid;place-items:center;margin:16px 0;position:relative}
+.card svg{width:24px;height:24px;fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card p{color:var(--mut);line-height:1.65;font-size:14.5px;position:relative}
+.cat-panel{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+#catalogue{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:18px}
+.cat-item{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:15px}
+.resp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.resp{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}.resp ul{margin:14px 0 0 18px;color:var(--mut);line-height:1.75;font-size:14.5px}
+footer{padding:70px 0 10px;text-align:center}.big{font-family:Fraunces,Georgia,serif;font-size:clamp(32px,4.6vw,54px);font-weight:600;letter-spacing:-.01em;margin:14px auto 24px;max-width:760px;color:var(--green2)}
+.foot-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:36px}.foot-links a{color:var(--mut);text-decoration:none;font-weight:600;font-size:14px}
+.fine{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:13px;border-top:1px solid var(--line);margin-top:26px;padding-top:18px}
+.reveal{opacity:0}
+.reveal.in{opacity:1;animation:rise .8s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@media(max-width:900px){.hero,.tool-grid,.resp-grid{grid-template-columns:1fr}.bento{grid-template-columns:1fr 1fr}nav.main{display:none}.stats{grid-template-columns:1fr 1fr}.hero{padding-top:44px}}
+@media(max-width:560px){.bento{grid-template-columns:1fr}.row{grid-template-columns:1fr}.health{display:none}.pack-name{font-size:34px}.chip-1{left:0}.chip-3{left:0}.tool{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}}
+</style></head><body>
+<div id="progress"></div><div class="wrap" id="top">
+<header><a class="logo" href="#top"><img src="/static/logo.svg" alt="PharmaLens logo">Pharma<span>Lens</span></a>
+<nav class="main"><a href="#tool">Tool</a><a href="#pipeline">How it works</a><a href="#catalogue-section">Catalogue</a><a href="#responsible">Responsible use</a></nav>
+<div class="health" id="health">Checking…</div><a class="btn btn-primary btn-small" href="#tool">Try it</a></header>
 
-/* ---- red marquee strip (Magic UI Marquee) ---- */
-.strip{background:var(--red);color:#fff;overflow:hidden;padding:8px 0;position:relative;z-index:60}
-.strip-track{display:flex;width:max-content;animation:marquee 34s linear infinite}
-.strip:hover .strip-track{animation-play-state:paused}
-@keyframes marquee{to{transform:translateX(-50%)}}
-.strip-track span{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;
-  text-transform:uppercase;white-space:nowrap;padding-right:20px;line-height:1.7}
+<div class="hero"><div>
+<span class="badge reveal">✚ Rx · Medicine pack screening</span>
+<h1 class="reveal">One photo.<br><span class="grad">Every signal</span><br>checked.</h1>
+<p class="lede reveal">Few-shot recognition and counterfeit screening of medicine packaging from <b>one smartphone photo</b>. PharmaLens returns a Top-5 match and a suspicion score — it <b>never declares a pack genuine</b>.</p>
+<div class="cta-row reveal"><a class="btn btn-primary" href="#tool">Screen a pack →</a><a class="btn btn-ghost" href="#pipeline">How it works</a></div>
+<div class="stats reveal">
+<div class="stat"><div class="num"><span data-count="1063">0</span></div><div class="lab">Products in catalogue</div></div>
+<div class="stat"><div class="num">1–5</div><div class="lab">Reference photos to enrol</div></div>
+<div class="stat"><div class="num">Top-<span data-count="5">0</span></div><div class="lab">Matches per photo</div></div>
+<div class="stat"><div class="num"><span data-count="384">0</span><small>-d</small></div><div class="lab">DINOv2 embedding</div></div></div></div>
 
-/* ---- hairline bordered column (Watermelon) ---- */
-.column{position:relative;max-width:1240px;margin:0 auto;
-  border-left:1px solid var(--line);border-right:1px solid var(--line);background:var(--paper)}
-section{position:relative;padding:92px 48px;border-top:1px solid var(--line);scroll-margin-top:104px}
-section::before,section::after{content:"+";position:absolute;top:-12px;font-family:var(--mono);
-  font-size:16px;line-height:1.4;color:var(--red);pointer-events:none;z-index:2}
-section::before{left:-6px}
-section::after{right:-6px}
+<div class="scanner reveal" id="scanner"><div class="scan-frame" id="scanFrame"><div class="pack">
+<div class="pack-cross">✚</div><div class="pack-name">Novapain<br>500mg</div><p class="pack-sub">Paracetamol · NovaLabs · Box of 20</p>
+<div class="pack-lines"><span>BATCH <b>NV2401</b></span><span>EXP <b>12/2028</b></span><span>STRENGTH <b>500mg</b></span><span>PACK <b>BOX</b></span></div>
+<div class="scanline"></div><div class="stamp">Demo scan ✚</div></div></div>
+<span class="chip chip-1">✚ DINOv2</span><span class="chip chip-2">✚ OCR check</span><span class="chip chip-3">✚ Top-5 match</span><span class="chip chip-4">✚ 1,063 products</span>
+<div class="scan-run"><button class="btn btn-ghost btn-small" id="scanBtn" type="button">▶ Run demo scan</button></div></div></div>
 
-/* ---- floating frosted pill nav (aakashmehra) ---- */
-header.site{position:sticky;top:14px;z-index:100;margin:14px 24px 0;display:flex;align-items:center;gap:22px;
-  padding:10px 12px 10px 20px;border-radius:999px;
-  background:rgba(255,255,255,.78);backdrop-filter:blur(18px) saturate(1.5);
-  -webkit-backdrop-filter:blur(18px) saturate(1.5);
-  border:1px solid var(--line);box-shadow:0 18px 44px rgba(17,17,17,.10)}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;
-  letter-spacing:-.02em;font-size:17px;white-space:nowrap;text-decoration:none;flex:none}
-.logo img{width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--line);padding:4px}
-.logo span{color:var(--red)}
-nav.main{display:flex;gap:24px;margin-left:6px}
-nav.main a{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--grey);text-decoration:none;white-space:nowrap;padding:6px 0;transition:color .25s var(--ease)}
-nav.main a:hover{color:var(--red-dark)}
-.header-right{margin-left:auto;display:flex;align-items:center;gap:12px;flex:none}
-.health{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:500;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--grey);border:1px solid var(--line);
-  background:rgba(255,255,255,.7);border-radius:999px;padding:7px 13px;white-space:nowrap;line-height:1.5}
-.health::before{content:"✚";color:var(--red);font-size:10px;flex:none}
-@media(max-width:900px){nav.main{display:none}}
-@media(max-width:600px){.health{display:none}header.site{margin:10px 12px 0;padding-left:16px}}
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
 
-/* ---- buttons (Magic UI shimmer on primary, Emil press) ---- */
-.btn{appearance:none;cursor:pointer;font:inherit;font-weight:700;font-size:15px;border-radius:999px;
-  padding:14px 28px;min-height:52px;text-decoration:none;display:inline-flex;align-items:center;
-  justify-content:center;gap:9px;border:1px solid transparent;white-space:nowrap;
-  transition:transform .16s var(--ease),background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease),box-shadow .25s var(--ease)}
-.btn .arr{display:inline-block;transition:transform .25s var(--ease)}
-.btn:hover .arr{transform:translateX(3px)}
-.btn:active{transform:scale(.97)}
-.btn-primary{position:relative;overflow:hidden;background:var(--red);color:#fff;
-  box-shadow:0 14px 34px rgba(217,45,32,.28)}
-.btn-primary:hover{background:var(--red-dark)}
-.btn-primary::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);
-  transform:translateX(-120%);animation:shimmer 3.6s var(--ease) infinite;pointer-events:none}
-@keyframes shimmer{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
-.btn-ghost{background:rgba(255,255,255,.8);color:var(--ink);border-color:var(--line-bright)}
-.btn-ghost:hover{border-color:var(--ink)}
-.btn:disabled{opacity:.38;cursor:not-allowed;filter:saturate(.35);box-shadow:none}
-.btn-small{padding:11px 22px;min-height:46px;font-size:14px}
-.btn-cta{padding:10px 22px;min-height:42px;font-size:14px}
+<section id="tool"><p class="kicker reveal">// The tool</p><h2 class="reveal">Screen a pack. Check the evidence.</h2>
+<p class="sub reveal">Upload a clear photo of a box, strip or blister — or load the fictional demo catalogue and try a sample first.</p>
+<div class="tool reveal" id="toolPanel"><div class="tool-grid"><div>
+<h3><span class="step">01</span>Identify a pack</h3><p class="hint">Quality check → detection &amp; alignment → visual matching, OCR verification and print check → score fusion.</p>
+<div class="drop" id="drop"><img id="preview" alt="Selected medicine pack"><p class="hint" id="dropText">Drag &amp; drop a pack photo here, or choose a file.</p>
+<input type="file" id="queryFile" accept="image/*" style="display:none">
+<div class="drop-actions"><button class="btn btn-ghost btn-small" id="chooseBtn" type="button">Choose photo</button>
+<button class="btn btn-primary btn-small" id="identifyBtn" type="button" disabled>Identify pack</button></div></div>
+<div class="demo-row"><button class="btn btn-ghost btn-small" id="seedBtn" type="button">Load fictional demo catalogue</button>
+<button class="btn btn-ghost btn-small" id="sampleBtn" type="button">Use a demo sample photo</button></div>
+<div class="slow-note"><span>✚</span><span>Heads up: this runs on a free server, so the first request can take <b>~1 minute</b> while it wakes up. Please wait for the result.</span></div>
+<p class="small" style="margin-top:12px">Demo packs are fictional. For a real test, enrol your own reference photos, then identify a new photo of the same product.</p>
+<div class="result" id="result"><div class="decision" id="decision"></div>
+<div class="small" style="margin-top:16px">Suspicion score <b id="scoreText"></b> · &lt;0.30 no flag · 0.30–0.70 refer · &gt;0.70 do not sell</div>
+<div class="meter"><i id="scoreBar"></i></div><h4>Top-5 matches</h4><div id="matches"></div><div class="kv" id="details"></div>
+<h4>OCR evidence</h4><div class="small" id="ocrText"></div><div id="ocrPills"></div></div></div>
 
-/* ---- hero ---- */
-.hero{position:relative;padding:84px 48px 0;overflow:hidden}
-.hero-bg{position:absolute;inset:0;pointer-events:none;
-  background:
-    radial-gradient(680px 400px at 88% -6%,rgba(230,58,46,.08),transparent 65%),
-    radial-gradient(circle,rgba(17,17,17,.07) 1px,transparent 1.2px) 0 0/28px 28px;
-  mask-image:linear-gradient(180deg,#000 60%,transparent 100%);
-  -webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%)}
-.hero>*{position:relative;z-index:1}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-bottom:76px}
-@media(max-width:940px){.hero-grid{grid-template-columns:1fr;gap:44px}}
-.badge{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);
-  border-radius:999px;padding:8px 16px 8px 12px;box-shadow:var(--shadow);
-  font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.badge .cross{color:var(--red)}
-.badge .grad{background:linear-gradient(90deg,var(--red),var(--ink),var(--red));background-size:200% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;animation:gradPan 5s linear infinite}
-@keyframes gradPan{to{background-position:200% 0}}
-.eyebrow{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--grey);line-height:1.9;margin:26px 0 18px}
-.eyebrow .slashes{color:var(--red)}
-h1{font-family:var(--display);font-size:clamp(48px,6.4vw,86px);line-height:.98;letter-spacing:-.035em;
-  font-weight:850;max-width:640px}
-h1 .it,h2 .it{font-family:var(--serif);font-style:italic;font-weight:560;color:var(--red);letter-spacing:-.015em}
-.lede{font-size:18px;color:var(--grey);max-width:540px;margin:26px 0 36px;line-height:1.68}
-.lede b{color:var(--ink);font-weight:650}
-.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+<div><h3><span class="step">02</span>Enrol a new product</h3><p class="hint">1–5 reference photos are enough. A prototype is stored; no retraining is needed.</p>
+<form id="enrolForm"><label for="enrolName">Product name *</label><input id="enrolName" name="name" required placeholder="e.g. Panadol 500mg">
+<div class="row"><div><label>Generic name</label><input name="generic" placeholder="Paracetamol"></div><div><label>Strength</label><input name="strength" placeholder="500mg"></div></div>
+<div class="row"><div><label>Manufacturer</label><input name="manufacturer"></div><div><label>Pack type</label><select name="pack_type"><option>box</option><option>strip</option><option>blister</option><option>bottle</option></select></div></div>
+<div class="row"><div><label>Batch</label><input name="batch"></div><div><label>Expiry</label><input name="expiry" placeholder="12/2028"></div></div>
+<label>Reference photos (1–5) *</label><input type="file" name="files" accept="image/*" multiple required>
+<div class="enrol-actions"><button class="btn btn-primary btn-small" type="submit" id="enrolBtn">Enrol product</button><span class="small" id="enrolMsg"></span></div></form></div>
+</div></div></section>
 
-/* scanner visual: pack mock + scan line + orbit chips (aakashmehra orbit) */
-.scanner{position:relative;max-width:520px;margin:0 auto;width:100%}
-.scan-frame{position:relative;background:linear-gradient(180deg,#fff,var(--wash));
-  border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
-  padding:52px 40px 44px;overflow:hidden}
-.scan-frame::before{content:"Rx · SCREENING";position:absolute;top:18px;left:22px;
-  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.18em;color:var(--grey-dim)}
-.scan-frame::after{content:"✚";position:absolute;top:14px;right:20px;color:var(--red);font-size:16px}
-.corner{position:absolute;width:26px;height:26px;border:2.5px solid var(--red);z-index:3;pointer-events:none}
-.corner.tl{top:14px;left:14px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
-.corner.tr{top:14px;right:14px;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
-.corner.bl{bottom:14px;left:14px;border-right:0;border-top:0;border-radius:0 0 0 8px}
-.corner.br{bottom:14px;right:14px;border-left:0;border-top:0;border-radius:0 0 8px 0}
-.pack{position:relative;background:#fff;border:1.5px solid var(--ink);border-radius:14px;
-  padding:30px 30px 26px;box-shadow:0 30px 60px rgba(17,17,17,.13);overflow:hidden}
-.pack .pack-cross{width:52px;height:52px;border-radius:14px;background:var(--red);color:#fff;
-  display:grid;place-items:center;font-size:28px;font-weight:800;margin-bottom:20px}
-.pack .pack-name{font-family:var(--display);font-weight:850;font-size:30px;letter-spacing:-.03em;line-height:1.05}
-.pack .pack-sub{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--grey);margin-top:8px;line-height:1.8}
-.pack .pack-lines{margin-top:22px;border-top:1.5px dashed var(--line-bright);padding-top:16px;
-  display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--grey);line-height:1.7}
-.pack .pack-lines b{color:var(--ink);font-weight:700}
-.scanline{position:absolute;left:0;right:0;top:6%;height:3px;z-index:2;pointer-events:none;
-  background:linear-gradient(90deg,transparent,var(--red-bright) 18%,var(--red-bright) 82%,transparent);
-  box-shadow:0 0 22px 4px rgba(230,58,46,.45);animation:scan 3.8s var(--ease) infinite alternate}
-@keyframes scan{from{top:6%}to{top:92%}}
-.orbit-chip{position:absolute;z-index:4;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
-  border:1px solid var(--line);border-radius:999px;box-shadow:0 14px 34px rgba(17,17,17,.13);
-  padding:10px 16px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.1em;
-  text-transform:uppercase;white-space:nowrap;animation:floaty 5s ease-in-out infinite alternate}
-.orbit-chip .dot{color:var(--red)}
-.chip-1{top:-22px;left:-20px}
-.chip-2{top:12%;right:-26px;animation-delay:.9s}
-.chip-3{bottom:24%;left:-52px;animation-delay:1.7s}
-.chip-4{bottom:-16px;right:-8px;animation-delay:.4s}
-@keyframes floaty{from{transform:translateY(-5px)}to{transform:translateY(7px)}}
-@media(max-width:600px){
-  .chip-1{left:0}.chip-2{right:0}.chip-3{left:0}
-  .scan-frame{padding:48px 22px 36px}
-}
+<section id="pipeline"><p class="kicker reveal">// How it works</p><h2 class="reveal">From one photo to a screening decision.</h2>
+<p class="sub reveal">Every stage is inspectable: the result shows the matches, the OCR fields read from the pack, and each risk signal behind the score.</p>
+<div class="bento" id="pipelineGrid"></div></section>
 
-/* stats strip cells (Watermelon) + number ticker (Magic UI) */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin:0 -48px;background:rgba(255,255,255,.55)}
-.stat{padding:30px 48px 34px;border-right:1px solid var(--line)}
-.stat:last-child{border-right:0}
-.stat .num{font-family:var(--display);font-size:clamp(34px,4vw,52px);font-weight:850;letter-spacing:-.03em;
-  line-height:1;font-variant-numeric:tabular-nums}
-.stat .num small{font-size:.5em;color:var(--red);font-weight:700}
-.stat .lab{margin-top:12px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--grey-dim);line-height:1.7}
-@media(max-width:900px){
-  .hero{padding:60px 24px 0}
-  .stats{margin:0 -24px;grid-template-columns:1fr 1fr}
-  .stat{padding:24px;border-bottom:1px solid var(--line)}
-  .stat:nth-child(2n){border-right:0}
-  .stat:nth-child(3),.stat:nth-child(4){border-bottom:0}
-  section{padding:64px 24px}
-}
+<section id="catalogue-section"><p class="kicker reveal">// Catalogue</p><h2 class="reveal">1,063 products, ready to match.</h2>
+<p class="sub reveal">A cleaned catalogue of medicine packs — search it, or enrol your own product above with a few reference photos.</p>
+<div class="cat-panel reveal"><div class="hint" id="catCount">Loading…</div>
+<input type="search" id="catSearch" placeholder="Search catalogue by name…" style="margin-top:16px"><div id="catalogue"></div></div></section>
 
-/* ---- section headers: editorial left + mono opposite (Watermelon) ---- */
-.kicker{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--grey);line-height:1.9;margin-bottom:20px}
-.kicker .slashes{color:var(--red)}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
-h2{font-family:var(--display);font-size:clamp(36px,4.6vw,60px);letter-spacing:-.032em;line-height:1.02;
-  font-weight:850;max-width:720px}
-.sub{color:var(--grey);font-size:17px;max-width:600px;margin-top:20px;line-height:1.68}
-.sec-meta{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--grey-dim);line-height:1.9;max-width:280px;padding-bottom:8px}
-.sec-meta b{color:var(--red-dark)}
+<section id="responsible"><p class="kicker reveal">// Responsible use</p><h2 class="reveal">A screening aid, not a verdict.</h2>
+<div class="resp-grid">
+<article class="resp reveal"><p class="kicker">01 · Capabilities</p><h3 style="margin-top:10px">What it does</h3><ul>
+<li>Ranks the Top-5 catalogue matches for a pack photo.</li><li>Verifies printed fields (strength, batch, expiry) with OCR.</li>
+<li>Flags print, colour and layout differences from genuine references.</li><li>Fuses the signals into one suspicion score with a refer / do-not-sell decision.</li></ul></article>
+<article class="resp reveal"><p class="kicker">02 · Limitations</p><h3 style="margin-top:10px">Honest limitations</h3><ul>
+<li>It never declares a pack genuine — a pharmacist makes the final decision.</li>
+<li>Simulated-counterfeit screening AUROC is <b>0.525</b>, close to chance: treat the score as a weak screening signal, not proof.</li>
+<li>Poor photos (blur, glare, cropped packs) reduce reliability and can trigger abstention.</li><li>Query images are not stored.</li></ul></article>
+</div></section>
 
-/* ---- tool: prescription-label card + border beam + spotlight ---- */
-@property --beam-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
-.tool{position:relative;margin-top:52px;background:var(--card);border:1px solid var(--line);
-  border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
-.tool::before{content:"";position:absolute;inset:0;border-radius:24px;padding:2px;z-index:3;pointer-events:none;
-  background:conic-gradient(from var(--beam-angle),transparent 0deg,transparent 296deg,
-    rgba(230,58,46,.18) 322deg,var(--red-bright) 348deg,transparent 360deg);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  mask-composite:exclude;animation:beam 7s linear infinite}
-@keyframes beam{to{--beam-angle:360deg}}
-.tool::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
-  transition:opacity .4s var(--ease);
-  background:radial-gradient(560px circle at var(--mx,50%) var(--my,50%),rgba(230,58,46,.055),transparent 65%)}
-.tool:hover::after{opacity:1}
-.tool-label{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;position:relative;z-index:1;
-  padding:16px 28px;border-bottom:1.5px dashed var(--line-bright);background:var(--wash);
-  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--grey)}
-.tool-label .cross{color:var(--red)}
-.tool-inner{position:relative;z-index:1;padding:clamp(24px,4vw,44px)}
-.tool-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:48px}
-@media(max-width:940px){.tool-grid{grid-template-columns:1fr}}
-.tool h3{font-family:var(--display);font-size:23px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
-.tool h3 .step{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--red);letter-spacing:.08em;margin-right:8px}
-.hint{color:var(--grey);font-size:15px;line-height:1.65}
-.drop{position:relative;border:1.5px dashed var(--line-bright);border-radius:18px;padding:38px 22px 30px;
-  text-align:center;margin:22px 0 18px;background:var(--wash);
-  transition:border-color .25s var(--ease),background .25s var(--ease)}
-.drop.drag{border-color:var(--red);background:var(--red-wash)}
-.drop .corner{width:20px;height:20px;border-width:2px}
-#preview{max-width:100%;max-height:340px;border-radius:12px;display:none;margin:0 auto 16px;
-  border:1px solid var(--line);box-shadow:var(--shadow)}
-.drop-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-.demo-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:560px){.demo-row{grid-template-columns:1fr}.drop-actions .btn{width:100%}}
-.small{font-size:13.5px;color:var(--grey);line-height:1.65}
-.tool .small{margin-top:14px}
-.slow-note{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:13px 15px;
-  border:1px dashed var(--line-bright);border-radius:12px;background:var(--wash);
-  font-size:13px;color:var(--grey);line-height:1.6}
-.slow-note .dot{color:var(--red);flex:none;font-weight:700}
-label{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--grey-dim);margin:18px 0 8px;line-height:1.7}
-input,select{width:100%;background:var(--input);border:1px solid var(--line-bright);color:var(--ink);
-  border-radius:12px;padding:13px 15px;font:inherit;font-size:15.5px;min-height:48px;
-  transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
-input:focus,select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(230,58,46,.16)}
-input::placeholder{color:#76705F}
-input[type=file]{padding:11px 15px;color:var(--grey)}
-input[type=file]::file-selector-button{background:var(--ink);color:#fff;border:1px solid var(--ink);
-  border-radius:999px;padding:8px 16px;margin-right:12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-input[type=file]::file-selector-button:hover{background:var(--red);border-color:var(--red)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:560px){.row{grid-template-columns:1fr}}
-.enrol-actions{margin-top:24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-
-/* ---- result ---- */
-.result{display:none;margin-top:32px;border:1.5px dashed var(--line-bright);background:var(--wash);
-  border-radius:18px;padding:26px;scroll-margin-top:120px}
-.decision{border-radius:12px;padding:16px 18px;font-weight:700;line-height:1.55;font-size:16px;
-  display:flex;gap:12px;align-items:flex-start;border:1px solid}
-.decision::before{font-family:var(--mono);font-weight:700;flex:none;line-height:1.55}
-.no_flag{background:var(--green-bg);color:var(--green);border-color:rgba(19,115,51,.35)}
-.no_flag::before{content:"✓"}
-.refer{background:var(--amber-bg);color:var(--amber);border-color:rgba(138,90,0,.35)}
-.refer::before{content:"!"}
-.abstain{background:#fff;color:var(--grey);border-color:var(--line-bright)}
-.abstain::before{content:"?"}
-.do_not_sell{background:var(--stop-bg);color:var(--stop);border-color:rgba(122,31,22,.4)}
-.do_not_sell::before{content:"✕"}
-.meter{height:8px;background:#E9E4D6;border-radius:999px;overflow:hidden;margin:12px 0 6px}
-.meter i{display:block;height:100%;width:0;border-radius:999px;
-  background:linear-gradient(90deg,#1E9E57,#E8A13A,var(--red-bright));transition:width .9s var(--ease)}
-.result h4{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--grey);margin:28px 0 8px;line-height:1.8}
-.match{display:grid;grid-template-columns:42px 1fr 64px;gap:14px;align-items:center;
-  padding:13px 0;border-bottom:1px solid var(--line)}
-.match:last-child{border-bottom:0}
-.match .rank{width:38px;height:38px;border-radius:12px;background:#fff;border:1px solid var(--line-bright);
-  color:var(--red-dark);display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:12.5px}
-.match b{font-weight:650}
-.match>b{font-variant-numeric:tabular-nums;text-align:right}
-.bar{height:5px;background:#E9E4D6;border-radius:999px;overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ink),var(--red));border-radius:999px}
-.kv{display:grid;grid-template-columns:170px 1fr;gap:9px 16px;font-size:14.5px;margin-top:20px;color:var(--grey)}
-.kv b{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--grey-dim);padding-top:3px;line-height:1.7}
-@media(max-width:560px){.kv{grid-template-columns:1fr}.kv b{margin-top:8px}}
-.pill{display:inline-block;border:1px solid var(--line-bright);background:#fff;border-radius:999px;
-  padding:5px 13px;margin:5px 5px 0 0;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ink)}
-
-/* ---- pipeline bento (Watermelon shared hairlines + Magic spotlight) ---- */
-.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
-  border:1px solid var(--line);margin-top:52px}
-.card{position:relative;background:var(--card);padding:34px 30px 32px;overflow:hidden;
-  transition:background .3s var(--ease)}
-.card:hover{background:#FFFDF8}
-.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s var(--ease);
-  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(230,58,46,.06),transparent 65%)}
-.card:hover::before{opacity:1}
-.bento .card:nth-child(1),.bento .card:nth-child(2){grid-column:span 2}
-@media(max-width:940px){.bento{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.bento{grid-template-columns:1fr}.bento .card:nth-child(1),.bento .card:nth-child(2){grid-column:span 1}}
-.card .cat{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--grey-dim);line-height:1.8;margin-bottom:22px}
-.card .cat .n{color:var(--red)}
-.card .icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:22px;
-  border:1px solid var(--line);background:var(--wash)}
-.card .icon svg{width:25px;height:25px;stroke:var(--red);fill:none;stroke-width:1.8;
-  stroke-linecap:round;stroke-linejoin:round}
-.card h3{font-family:var(--display);font-size:21px;font-weight:800;letter-spacing:-.02em;margin-bottom:9px}
-.card p{color:var(--grey);font-size:15px;line-height:1.68;max-width:52ch}
-
-/* ---- catalogue ---- */
-.cat-panel{margin-top:52px;background:var(--card);border:1px solid var(--line);border-radius:24px;
-  padding:clamp(24px,4vw,38px);box-shadow:var(--shadow)}
-#catSearch{border-radius:999px;padding-left:22px}
-#catalogue{max-height:380px;overflow:auto;margin-top:10px}
-.cat{padding:14px 4px;border-bottom:1px solid var(--line);font-size:15px}
-.cat:last-child{border-bottom:0}
-.cat b{font-weight:650}
-
-/* ---- responsible use ---- */
-.resp-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
-  border:1px solid var(--line);margin-top:52px}
-@media(max-width:760px){.resp-grid{grid-template-columns:1fr}}
-.resp{background:var(--card);padding:36px 32px 34px;transition:background .3s var(--ease)}
-.resp:hover{background:#FFFDF8}
-.resp .cat{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--grey-dim);line-height:1.8;margin-bottom:16px}
-.resp .cat .n{color:var(--red)}
-.resp h3{font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
-.resp ul{list-style:none}
-.resp li{position:relative;padding:10px 0 10px 28px;color:var(--grey);font-size:15px;line-height:1.68;
-  border-bottom:1px solid var(--line)}
-.resp li:last-child{border-bottom:0}
-.resp li::before{content:"✚";position:absolute;left:0;top:11px;font-size:11px;color:var(--red)}
-.resp li b{color:var(--ink)}
-
-/* ---- footer + dotted wordmark (aakashmehra) ---- */
-footer{position:relative;border-top:1px solid var(--line);padding:92px 48px 0;overflow:hidden}
-footer::before,footer::after{content:"+";position:absolute;top:-12px;font-family:var(--mono);
-  font-size:16px;line-height:1.4;color:var(--red);pointer-events:none}
-footer::before{left:-6px}footer::after{right:-6px}
-footer .big{font-family:var(--display);font-size:clamp(40px,5.6vw,72px);font-weight:850;
-  letter-spacing:-.033em;line-height:1;max-width:800px}
-footer .big .it{font-family:var(--serif);font-style:italic;font-weight:560;color:var(--red)}
-footer .cta-row{margin:40px 0 76px}
-.foot-links{display:flex;gap:28px;flex-wrap:wrap;padding:26px 0;border-top:1px solid var(--line)}
-.foot-links a{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--grey);text-decoration:none;transition:color .25s var(--ease)}
-.foot-links a:hover{color:var(--red-dark)}
-.fine{padding:22px 0 8px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--grey-dim);line-height:1.9;
-  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.wordmark{font-family:var(--display);font-weight:900;letter-spacing:-.02em;text-align:center;
-  font-size:clamp(56px,11.5vw,150px);line-height:.78;height:.62em;overflow:hidden;margin-top:18px;
-  color:transparent;background-image:radial-gradient(circle,rgba(217,45,32,.42) 2.4px,transparent 2.9px);
-  background-size:10px 10px;-webkit-background-clip:text;background-clip:text;user-select:none}
-@media(max-width:900px){footer{padding:64px 24px 0}}
-
-
-/* ---- delight layer: tilt / scan stamp / dock / magnetic / crosshair ---- */
-body{padding-bottom:104px}
-.hero{cursor:crosshair}
-.crosshair-x,.crosshair-y{position:absolute;z-index:0;pointer-events:none;opacity:0;transition:opacity .3s var(--ease)}
-.crosshair-x{left:0;right:0;height:1px;background:repeating-linear-gradient(90deg,rgba(217,45,32,.35) 0 8px,transparent 8px 16px)}
-.crosshair-y{top:0;bottom:0;width:1px;background:repeating-linear-gradient(180deg,rgba(217,45,32,.35) 0 8px,transparent 8px 16px)}
-.hero.cross-on .crosshair-x,.hero.cross-on .crosshair-y{opacity:1}
-.scanner{perspective:1100px}
-.scan-frame{transform-style:preserve-3d;will-change:transform}
-.scan-glare{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .35s var(--ease);
-  background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.55),transparent 62%)}
-.scanner.tilting .scan-glare{opacity:1}
-.orbit-chip{translate:var(--px,0px) var(--py,0px)}
-.scan-run{display:flex;justify-content:center;margin-top:26px}
-.btn-scan{appearance:none;cursor:pointer;background:#fff;border:1px solid var(--line-bright);color:var(--ink);
-  font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
-  border-radius:999px;padding:12px 22px;min-height:44px;transition:border-color .25s var(--ease),color .25s var(--ease),transform .16s var(--ease)}
-.btn-scan:hover{border-color:var(--red);color:var(--red-dark)}
-.btn-scan:active{transform:scale(.97)}
-.btn-scan .tri{color:var(--red)}
-.stamp{position:absolute;right:18px;bottom:64px;z-index:5;pointer-events:none;
-  font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--red-dark);border:3px solid var(--red);border-radius:8px;padding:8px 14px;
-  background:rgba(253,236,234,.55);opacity:0;transform:rotate(-10deg) scale(2.1)}
-.scanner.scanning .scanline{animation:scanFast .62s var(--ease) 2 alternate}
-@keyframes scanFast{from{top:4%}to{top:94%}}
-.scanner.scanning .corner{transition:transform .28s var(--ease)}
-.scanner.scanning .corner.tl{transform:translate(7px,7px)}
-.scanner.scanning .corner.tr{transform:translate(-7px,7px)}
-.scanner.scanning .corner.bl{transform:translate(7px,-7px)}
-.scanner.scanning .corner.br{transform:translate(-7px,-7px)}
-.scanner.scanning .stamp{animation:stampIn .42s cubic-bezier(.2,1.6,.36,1) .95s forwards}
-@keyframes stampIn{0%{opacity:0;transform:rotate(-16deg) scale(2.1)}
-  60%{opacity:1;transform:rotate(-8deg) scale(.94)}
-  100%{opacity:1;transform:rotate(-9deg) scale(1)}}
-.scanner.stamp-fade .stamp{transition:opacity .6s var(--ease);opacity:0!important}
-/* magnetic CTAs: JS sets translate, :active scale still applies */
-.magnetic{translate:var(--mag-x,0px) var(--mag-y,0px)}
-/* result decision stamp-in */
-.decision.stamp-in{animation:decisionStamp .5s cubic-bezier(.2,1.4,.36,1)}
-@keyframes decisionStamp{0%{transform:scale(1.14) rotate(-1.6deg);opacity:.4}
-  55%{transform:scale(.985) rotate(.4deg);opacity:1}
-  100%{transform:scale(1) rotate(0);opacity:1}}
-/* heading italic underline draw on reveal */
-h1 .it,h2 .it,footer .big .it{padding-bottom:.07em;
-  background-image:linear-gradient(var(--red),var(--red));background-repeat:no-repeat;
-  background-position:0 100%;background-size:0% 3px;transition:background-size .9s var(--ease) .35s}
-h1.in .it,h2.in .it,footer .big.in .it{background-size:100% 3px}
-/* footer reverse marquee with edge fade */
-.foot-strip{overflow:hidden;margin-top:34px;padding:14px 0;border-top:1px solid var(--line);
-  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.foot-strip-track{display:flex;width:max-content;animation:marqueeRev 40s linear infinite}
-.foot-strip:hover .foot-strip-track{animation-play-state:paused}
-@keyframes marqueeRev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-.foot-strip-track span{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--grey-dim);white-space:nowrap;padding-right:22px;line-height:1.7}
-.foot-strip-track b{color:var(--red)}
-/* Magic UI Dock */
-.dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:250;
-  display:flex;align-items:flex-end;gap:4px;padding:8px 10px;border-radius:22px;
-  background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.5);
-  -webkit-backdrop-filter:blur(18px) saturate(1.5);
-  border:1px solid var(--line);box-shadow:0 22px 50px rgba(17,17,17,.16)}
-.dock a{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;
-  text-decoration:none;color:var(--grey);padding:7px 12px 9px;border-radius:15px;
-  font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  transform-origin:50% 100%;transition:color .25s var(--ease),background .25s var(--ease)}
-.dock a svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.dock a:hover{color:var(--red-dark);background:var(--red-wash)}
-.dock a::after{content:"";position:absolute;bottom:3px;left:50%;transform:translateX(-50%) scale(0);
-  width:5px;height:5px;border-radius:50%;background:var(--red);transition:transform .3s var(--ease)}
-.dock a.active{color:var(--red-dark)}
-.dock a.active::after{transform:translateX(-50%) scale(1)}
-@media(max-width:560px){
-  body{padding-bottom:92px}
-  .dock{bottom:12px;padding:6px 6px;border-radius:19px;max-width:calc(100vw - 20px)}
-  .dock a{padding:7px 9px 9px}
-  .dock a .dock-lab{display:none}
-  .stamp{font-size:12.5px;right:12px;bottom:56px}
-}
-
-/* ---- reveals (Magic UI Blur Fade via Motion) ---- */
-html.js .reveal{opacity:0;transform:translateY(24px);filter:blur(6px)}
-html.js .reveal.in{opacity:1;transform:none;filter:none;
-  transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease)}
-@media(max-width:600px){
-  .hero{padding-top:48px}
-  .cta-row .btn{flex:1}
-  .tool-inner{padding:24px 18px}
-  .result{padding:20px 16px}
-  .match{grid-template-columns:40px 1fr 56px}
-  .card{padding:28px 22px 26px}
-  .resp{padding:28px 22px 26px}
-  .orbit-chip{font-size:10.5px;padding:8px 12px}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
-  html{scroll-behavior:auto}
-  html.js .reveal{opacity:1;transform:none;filter:none}
-  .strip-track,.scanline,.orbit-chip,.foot-strip-track{animation:none}
-  .hero{cursor:auto}.crosshair-x,.crosshair-y{display:none}
-  .stamp{display:none}.decision.stamp-in{animation:none}
-  h1 .it,h2 .it,footer .big .it{transition:none;background-size:100% 3px}
-}
-</style>
-</head>
-<body>
-<div id="progress" aria-hidden="true"></div>
-
-<!-- red marquee strip -->
-<div class="strip" aria-hidden="true"><div class="strip-track" id="marqueeTrack"></div></div>
-
-<div class="column" id="top">
-
-  <header class="site">
-    <a class="logo" href="#top"><img src="/static/logo.svg" alt="PharmaLens logo">Pharma<span>Lens</span></a>
-    <nav class="main" aria-label="Main navigation">
-      <a href="#tool">Tool</a>
-      <a href="#pipeline">How it works</a>
-      <a href="#catalogue-section">Catalogue</a>
-      <a href="#responsible">Responsible use</a>
-    </nav>
-    <div class="header-right">
-      <div class="health" id="health">Checking…</div>
-      <a class="btn btn-primary btn-cta" href="#tool">Try it</a>
-    </div>
-  </header>
-
-  <!-- LANDING -->
-  <div class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="crosshair-x" aria-hidden="true"></div><div class="crosshair-y" aria-hidden="true"></div>
-    <div class="hero-grid">
-      <div>
-        <span class="badge reveal"><span class="cross">✚</span><span class="grad">Rx · Medicine pack screening</span></span>
-        <p class="eyebrow reveal"><span class="slashes">//</span> Few-shot recognition · OCR · Print check</p>
-        <h1 class="reveal">Is this pack what it <span class="it">claims</span> to be?</h1>
-        <p class="lede reveal">Few-shot recognition and counterfeit screening of medicine packaging from <b>one smartphone photo</b>.
-          PharmaLens returns a Top-5 match and a suspicion score — it <b>never declares a pack genuine</b>.</p>
-        <div class="cta-row reveal">
-          <a class="btn btn-primary magnetic" href="#tool">Screen a pack <span class="arr">→</span></a>
-          <a class="btn btn-ghost" href="#pipeline">How it works</a>
-        </div>
-      </div>
-      <div class="scanner reveal" id="scanner">
-        <div class="scan-frame">
-          <span class="corner tl"></span><span class="corner tr"></span>
-          <span class="corner bl"></span><span class="corner br"></span>
-          <div class="pack">
-            <div class="pack-cross">✚</div>
-            <div class="pack-name">Novapain<br>500mg</div>
-            <p class="pack-sub">Paracetamol · NovaLabs · Box of 20</p>
-            <div class="pack-lines">
-              <span>BATCH <b>NV2401</b></span><span>EXP <b>12/2028</b></span>
-              <span>STRENGTH <b>500mg</b></span><span>PACK <b>BOX</b></span>
-            </div>
-            <div class="scanline"></div>
-            <div class="stamp" aria-hidden="true">Demo scan ✚</div>
-          </div>
-          <div class="scan-glare" aria-hidden="true"></div>
-        </div>
-        <span class="orbit-chip chip-1"><span class="dot">✚</span> DINOv2</span>
-        <span class="orbit-chip chip-2"><span class="dot">✚</span> OCR check</span>
-        <span class="orbit-chip chip-3"><span class="dot">✚</span> Top-5 match</span>
-        <span class="orbit-chip chip-4"><span class="dot">✚</span> 1,063 products</span>
-        <div class="scan-run"><button class="btn-scan" id="scanBtn" type="button"><span class="tri">▶</span> Run scan</button></div>
-      </div>
-    </div>
-    <div class="stats reveal" aria-label="Headline numbers">
-      <div class="stat"><div class="num"><span data-count="1063">0</span></div><div class="lab">Products in catalogue</div></div>
-      <div class="stat"><div class="num">1–5</div><div class="lab">Reference photos to enrol</div></div>
-      <div class="stat"><div class="num">Top-<span data-count="5">0</span></div><div class="lab">Matches per photo</div></div>
-      <div class="stat"><div class="num"><span data-count="384">0</span><small>-d</small></div><div class="lab">DINOv2 embedding</div></div>
-    </div>
-  </div>
-
-  <!-- TOOL -->
-  <section id="tool">
-    <p class="kicker reveal"><span class="slashes">//</span> The tool</p>
-    <div class="sec-head">
-      <h2 class="reveal">Screen a pack. Check the <span class="it">evidence.</span></h2>
-      <p class="sec-meta reveal">Rx · Screening label<br><b>✚</b> One photo in<br><b>✚</b> Score + evidence out</p>
-    </div>
-    <p class="sub reveal">Upload a clear photo of a box, strip or blister — or load the fictional demo catalogue and try a sample first.</p>
-
-    <div class="tool reveal" id="toolPanel">
-      <div class="tool-label"><span><span class="cross">✚</span> PharmaLens · Screening label</span><span>Rx · Keep with evidence</span></div>
-      <div class="tool-inner">
-        <div class="tool-grid">
-          <div>
-            <h3><span class="step">01</span>Identify a pack</h3>
-            <p class="hint">Quality check → pack detection &amp; alignment → visual matching, OCR verification and print check → score fusion.</p>
-            <div class="drop" id="drop">
-              <span class="corner tl"></span><span class="corner tr"></span>
-              <span class="corner bl"></span><span class="corner br"></span>
-              <img id="preview" alt="Selected medicine pack">
-              <p class="hint" id="dropText">Drag &amp; drop a pack photo here, or choose a file.</p>
-              <input type="file" id="queryFile" accept="image/*" style="display:none">
-              <div class="drop-actions">
-                <button class="btn btn-ghost btn-small" id="chooseBtn" type="button">Choose photo</button>
-                <button class="btn btn-primary btn-small" id="identifyBtn" type="button" disabled>Identify pack</button>
-              </div>
-            </div>
-            <div class="demo-row">
-              <button class="btn btn-ghost btn-small" id="seedBtn" type="button">Load fictional demo catalogue</button>
-              <button class="btn btn-ghost btn-small" id="sampleBtn" type="button">Use a demo sample photo</button>
-            </div>
-            <div class="slow-note"><span class="dot">✚</span><span>Heads up: this runs on a free server, so the first request can take <b>~1 minute</b> while it wakes up. Analysing and demo loading are slow by design of the free tier — please wait for the result.</span></div>
-            <p class="small">Demo packs are fictional. For a real test, enrol your own reference photos, then identify a new photo of the same product.</p>
-
-            <div class="result" id="result">
-              <div class="decision" id="decision"></div>
-              <div class="small" style="margin-top:18px">Suspicion score <b id="scoreText"></b> · &lt;0.30 no flag · 0.30–0.70 refer · &gt;0.70 do not sell</div>
-              <div class="meter"><i id="scoreBar"></i></div>
-              <h4>Top-5 matches</h4>
-              <div id="matches"></div>
-              <div class="kv" id="details"></div>
-              <h4>OCR evidence</h4>
-              <div class="small" id="ocrText"></div>
-              <div id="ocrPills"></div>
-            </div>
-          </div>
-
-          <div>
-            <h3><span class="step">02</span>Enrol a new product</h3>
-            <p class="hint">1–5 reference photos are enough. A prototype is stored; no retraining is needed.</p>
-            <form id="enrolForm">
-              <label for="enrolName">Product name *</label>
-              <input id="enrolName" name="name" required placeholder="e.g. Panadol 500mg">
-              <div class="row">
-                <div><label>Generic name</label><input name="generic" placeholder="Paracetamol"></div>
-                <div><label>Strength</label><input name="strength" placeholder="500mg"></div>
-              </div>
-              <div class="row">
-                <div><label>Manufacturer</label><input name="manufacturer"></div>
-                <div><label>Pack type</label>
-                  <select name="pack_type"><option>box</option><option>strip</option><option>blister</option><option>bottle</option></select></div>
-              </div>
-              <div class="row">
-                <div><label>Batch</label><input name="batch"></div>
-                <div><label>Expiry</label><input name="expiry" placeholder="12/2028"></div>
-              </div>
-              <label>Reference photos (1–5) *</label>
-              <input type="file" name="files" accept="image/*" multiple required>
-              <div class="enrol-actions">
-                <button class="btn btn-primary btn-small" type="submit" id="enrolBtn">Enrol product</button>
-                <span class="small" id="enrolMsg"></span>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PIPELINE -->
-  <section id="pipeline">
-    <p class="kicker reveal"><span class="slashes">//</span> How it works</p>
-    <div class="sec-head">
-      <h2 class="reveal">From one photo to a screening <span class="it">decision.</span></h2>
-      <p class="sec-meta reveal">Six stages<br><b>✚</b> Every signal inspectable<br><b>✚</b> No black-box verdict</p>
-    </div>
-    <p class="sub reveal">Every stage is inspectable: the result shows the matches, the OCR fields read from the pack, and each risk signal behind the score.</p>
-    <div class="bento" id="pipelineGrid"></div>
-  </section>
-
-  <!-- CATALOGUE -->
-  <section id="catalogue-section">
-    <p class="kicker reveal"><span class="slashes">//</span> Catalogue</p>
-    <div class="sec-head">
-      <h2 class="reveal">1,063 products, ready to <span class="it">match.</span></h2>
-      <p class="sec-meta reveal">Cleaned catalogue<br><b>✚</b> Search by name<br><b>✚</b> Enrol your own above</p>
-    </div>
-    <p class="sub reveal">A cleaned catalogue of medicine packs — search it, or enrol your own product above with a few reference photos.</p>
-    <div class="cat-panel reveal">
-      <div class="hint" id="catCount">Loading…</div>
-      <input type="search" id="catSearch" placeholder="Search catalogue by name…" style="margin-top:16px">
-      <div id="catalogue"></div>
-    </div>
-  </section>
-
-  <!-- RESPONSIBLE USE -->
-  <section id="responsible">
-    <p class="kicker reveal"><span class="slashes">//</span> Responsible use</p>
-    <div class="sec-head">
-      <h2 class="reveal">A screening aid, not a <span class="it">verdict.</span></h2>
-      <p class="sec-meta reveal">Pharmacist decides<br><b>✚</b> Score is a signal<br><b>✚</b> Never proof of genuine</p>
-    </div>
-    <div class="resp-grid">
-      <article class="resp reveal">
-        <p class="cat"><span class="n">01</span> · Capabilities</p>
-        <h3>What it does</h3>
-        <ul>
-          <li>Ranks the Top-5 catalogue matches for a pack photo.</li>
-          <li>Verifies printed fields (strength, batch, expiry) with OCR.</li>
-          <li>Flags print, colour and layout differences from genuine references.</li>
-          <li>Fuses the signals into one suspicion score with a refer / do-not-sell decision.</li>
-        </ul>
-      </article>
-      <article class="resp reveal">
-        <p class="cat"><span class="n">02</span> · Limitations</p>
-        <h3>Honest limitations</h3>
-        <ul>
-          <li>It never declares a pack genuine — a pharmacist makes the final decision.</li>
-          <li>Simulated-counterfeit screening AUROC is <b>0.525</b>, close to chance: treat the score as a weak screening signal, not proof.</li>
-          <li>Poor photos (blur, glare, cropped packs) reduce reliability and can trigger abstention.</li>
-          <li>Query images are not stored.</li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <footer>
-    <p class="kicker reveal"><span class="slashes">//</span> PharmaLens</p>
-    <p class="big reveal">Screen the pack before it reaches the <span class="it">patient.</span></p>
-    <div class="cta-row reveal">
-      <a class="btn btn-primary magnetic" href="#tool">Screen a pack <span class="arr">→</span></a>
-      <a class="btn btn-ghost" href="#catalogue-section">Browse catalogue</a>
-    </div>
-    <div class="foot-links">
-      <a href="#tool">Tool</a>
-      <a href="#pipeline">How it works</a>
-      <a href="#catalogue-section">Catalogue</a>
-      <a href="#responsible">Responsible use</a>
-      <a href="#top">Back to top ↑</a>
-    </div>
-    <div class="fine">
-      <span>PharmaLens — medicine pack screening</span>
-      <span>DINOv2 · RapidOCR · FastAPI</span>
-    </div>
-    <div class="foot-strip" aria-hidden="true"><div class="foot-strip-track" id="footMarquee"></div></div>
-    <div class="wordmark" aria-hidden="true">PHARMALENS</div>
-  </footer>
+<footer><p class="kicker reveal">// PharmaLens</p><p class="big reveal">Screen the pack before it reaches the patient.</p>
+<div class="cta-row reveal" style="justify-content:center"><a class="btn btn-primary" href="#tool">Screen a pack →</a><a class="btn btn-ghost" href="#catalogue-section">Browse catalogue</a></div>
+<div class="foot-links"><a href="#tool">Tool</a><a href="#pipeline">How it works</a><a href="#catalogue-section">Catalogue</a><a href="#responsible">Responsible use</a><a href="#top">Back to top ↑</a></div>
+<div class="fine"><span>PharmaLens — medicine pack screening</span><span>DINOv2 · RapidOCR · FastAPI</span></div></footer>
 </div>
-
-
-<!-- Magic UI Dock -->
-<nav class="dock" id="dock" aria-label="Quick navigation">
-  <a href="#tool" data-dock="tool"><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M4 12h16"/></svg><span class="dock-lab">Tool</span></a>
-  <a href="#pipeline" data-dock="pipeline"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M7.2 7.2 10.4 16M16.8 7.2 13.6 16M7.4 6h9.2"/></svg><span class="dock-lab">How</span></a>
-  <a href="#catalogue-section" data-dock="catalogue-section"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 11h6M9 15h6"/></svg><span class="dock-lab">Catalogue</span></a>
-  <a href="#responsible" data-dock="responsible"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/><path d="M12 8v6M9 11h6"/></svg><span class="dock-lab">Responsible</span></a>
-  <a href="#top" data-dock="top"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span class="dock-lab">Top</span></a>
-</nav>
-
-<script src="https://cdn.jsdelivr.net/npm/motion@15.0.3/dist/motion.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-let queryBlob=null;let allProducts=[];
-async function refresh(){
-  try{
-    const h=await (await fetch('/health')).json();
-    $('health').textContent=`${h.products_enrolled.toLocaleString('en-US')} products`;
-    $('health').title=`${h.products_enrolled} products enrolled · ${h.embedding_backend}`;
-    const c=await (await fetch('/catalogue')).json();
-    $('catCount').textContent=`${c.products.length} products · backend: ${c.embedding_backend||'—'}`;
-    allProducts=c.products;renderCatalogue();
-  }catch(e){$('health').textContent='Service unavailable';}
-}
-function renderCatalogue(){
-  const q=($('catSearch').value||'').trim().toLowerCase();
-  const list=allProducts.filter(p=>!q||(p.name+' '+(p.generic||'')).toLowerCase().includes(q));
-  const shown=list.slice(0,100);
-  $('catalogue').innerHTML=shown.map(p=>`<div class="cat"><b>${escapeHtml(p.name)}</b><br><span class="small">${escapeHtml(p.generic||'')} ${escapeHtml(p.strength||'')} · ${p.reference_count} reference(s) · ${escapeHtml(p.source||'')}</span></div>`).join('')
-    +(list.length>shown.length?`<p class="small">Showing ${shown.length} of ${list.length} — search to narrow down.</p>`:'')
-    ||'<p class="small">No matching products.</p>';
-}
+const $=id=>document.getElementById(id);let queryBlob=null,allProducts=[];
+const API=location.protocol==='file:'?'https://pharmalens-m0og.onrender.com':'';
+async function refresh(){try{const h=await(await fetch(API+'/health')).json();
+$('health').textContent=`${h.products_enrolled.toLocaleString('en-US')} products`;
+const c=await(await fetch(API+'/catalogue')).json();
+$('catCount').textContent=`${c.products.length} products · backend: ${c.embedding_backend||'—'}`;
+allProducts=c.products;renderCatalogue();}catch(e){$('health').textContent='Preview mode';$('catCount').textContent='Catalogue loads when connected to the PharmaLens server.';}}
+function renderCatalogue(){const q=($('catSearch').value||'').trim().toLowerCase();
+const list=allProducts.filter(p=>!q||(p.name+' '+(p.generic||'')).toLowerCase().includes(q));const shown=list.slice(0,100);
+$('catalogue').innerHTML=shown.map(p=>`<div class="cat-item"><b>${escapeHtml(p.name)}</b><br><span class="small">${escapeHtml(p.generic||'')} ${escapeHtml(p.strength||'')} · ${p.reference_count} reference(s) · ${escapeHtml(p.source||'')}</span></div>`).join('')
++(list.length>shown.length?`<p class="small">Showing ${shown.length} of ${list.length} — search to narrow down.</p>`:'')||'<p class="small">No matching products.</p>';}
 $('catSearch').addEventListener('input',renderCatalogue);
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
-function setQuery(blob,name){
-  queryBlob=blob;
-  $('preview').src=URL.createObjectURL(blob);$('preview').style.display='block';
-  $('dropText').textContent=name||'Photo selected';
-  $('identifyBtn').disabled=false;
-}
+function setQuery(blob,name){queryBlob=blob;$('preview').src=URL.createObjectURL(blob);$('preview').style.display='block';$('dropText').textContent=name||'Photo selected';$('identifyBtn').disabled=false;}
 $('chooseBtn').onclick=()=>$('queryFile').click();
 $('queryFile').onchange=e=>{if(e.target.files[0])setQuery(e.target.files[0],e.target.files[0].name)};
-const drop=$('drop');
-drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};
-drop.ondragleave=()=>drop.classList.remove('drag');
+const drop=$('drop');drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};drop.ondragleave=()=>drop.classList.remove('drag');
 drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');const f=e.dataTransfer.files[0];if(f)setQuery(f,f.name)};
-$('seedBtn').onclick=async()=>{
-  $('seedBtn').disabled=true;$('seedBtn').textContent='Loading demo… free server can take ~1 minute';
-  const r=await fetch('/demo/seed',{method:'POST'});const d=await r.json();
-  $('seedBtn').textContent=`Demo catalogue loaded (${d.products_enrolled} products)`;
-  await refresh();
-};
-$('sampleBtn').onclick=async()=>{
-  $('sampleBtn').disabled=true;$('sampleBtn').textContent='Loading sample…';
-  const r=await fetch('/demo/sample/0');setQuery(await r.blob(),'Demo sample: Novapain 500mg');
-  $('sampleBtn').disabled=false;$('sampleBtn').textContent='Use a demo sample photo';
-};
-$('identifyBtn').onclick=async()=>{
-  if(!queryBlob)return;
-  $('identifyBtn').disabled=true;$('identifyBtn').textContent='Analysing… free server can take ~1 minute';
-  const fd=new FormData();fd.append('file',queryBlob,'query.jpg');
-  try{
-    const r=await fetch('/identify',{method:'POST',body:fd});const d=await r.json();
-    if(!r.ok)throw new Error(d.detail||'Identification failed');
-    showResult(d);
-  }catch(e){alert(e.message)}
-  $('identifyBtn').disabled=false;$('identifyBtn').textContent='Identify pack';
-};
-function showResult(d){
-  $('result').style.display='block';
-  const dec=d.decision||{};
-  $('decision').className='decision '+(dec.decision||'abstain');
-  $('decision').textContent=dec.label+(dec.reason?` (${dec.reason})`:'');
-  const score=d.suspicion_score;
-  $('scoreText').textContent=score==null?'—':score.toFixed(3);
-  $('scoreBar').style.width=(score==null?0:score*100)+'%';
-  $('matches').innerHTML=(d.top5||[]).map(m=>`<div class="match"><span class="rank">#${m.rank}</span><div><b>${escapeHtml(m.name)}</b> <span class="small">${escapeHtml(m.generic||'')} ${escapeHtml(m.strength||'')}</span><div class="bar"><i style="width:${Math.max(0,m.similarity*100)}%"></i></div></div><b>${m.similarity.toFixed(3)}</b></div>`).join('')||'<p class="small">No matches.</p>';
-  const s=d.scores||{},q=d.quality||{},det=d.detection||{};
-  $('details').innerHTML=`
-    <b>Visual risk</b><span>${s.visual_risk??'—'}</span>
-    <b>Print anomaly</b><span>${s.anomaly_score??'—'}</span>
-    <b>OCR mismatch</b><span>${s.ocr_mismatch??'—'}</span>
-    <b>Quality</b><span>${q.ok?'OK':'Issues: '+(q.issues||[]).join(', ')} · blur ${q.blur_variance} · glare ${q.glare_fraction}</span>
-    <b>Detection</b><span>${escapeHtml(det.method||'—')} · aligned crop 384×384×3</span>
-    <b>Latency</b><span>${d.latency_ms} ms</span>`;
-  const ocr=d.ocr||{};
-  $('ocrText').textContent=ocr.text||'No OCR text read.';
-  const f=ocr.fields||{};
-  $('ocrPills').innerHTML=[f.strength&&`Strength: ${f.strength}`,f.batch&&`Batch: ${f.batch}`,f.expiry&&`Expiry: ${f.expiry}`].filter(Boolean).map(x=>`<span class="pill">${escapeHtml(x)}</span>`).join('');
-  $('result').scrollIntoView({behavior:'smooth',block:'start'});
-}
-$('enrolForm').onsubmit=async e=>{
-  e.preventDefault();
-  const fd=new FormData(e.target);
-  const files=e.target.querySelector('[name=files]').files;
-  if(files.length<1||files.length>5){$('enrolMsg').textContent=' Choose 1–5 photos.';return;}
-  $('enrolBtn').disabled=true;$('enrolMsg').textContent=' Enrolling… free server can take ~1 minute';
-  try{
-    const r=await fetch('/enrol',{method:'POST',body:fd});const d=await r.json();
-    if(!r.ok)throw new Error(d.detail||'Enrolment failed');
-    $('enrolMsg').textContent=` Enrolled ${d.enrolled.name} (${d.products_enrolled} products).`;
-    e.target.reset();await refresh();
-  }catch(err){$('enrolMsg').textContent=' '+err.message}
-  $('enrolBtn').disabled=false;
-};
+$('seedBtn').onclick=async()=>{$('seedBtn').disabled=true;$('seedBtn').textContent='Loading demo… free server can take ~1 minute';
+const r=await fetch(API+'/demo/seed',{method:'POST'});const d=await r.json();
+$('seedBtn').textContent=`Demo catalogue loaded (${d.products_enrolled} products)`;await refresh();};
+$('sampleBtn').onclick=async()=>{$('sampleBtn').disabled=true;$('sampleBtn').textContent='Loading sample…';
+const r=await fetch(API+'/demo/sample/0');setQuery(await r.blob(),'Demo sample: Novapain 500mg');
+$('sampleBtn').disabled=false;$('sampleBtn').textContent='Use a demo sample photo';};
+$('identifyBtn').onclick=async()=>{if(!queryBlob)return;$('identifyBtn').disabled=true;$('identifyBtn').textContent='Analysing… free server can take ~1 minute';
+const fd=new FormData();fd.append('file',queryBlob,'query.jpg');
+try{const r=await fetch(API+'/identify',{method:'POST',body:fd});const d=await r.json();
+if(!r.ok)throw new Error(d.detail||'Identification failed');showResult(d);}catch(e){alert(e.message)}
+$('identifyBtn').disabled=false;$('identifyBtn').textContent='Identify pack';};
+function showResult(d){$('result').style.display='block';const dec=d.decision||{};
+$('decision').className='decision '+(dec.decision||'abstain');$('decision').textContent=dec.label+(dec.reason?` (${dec.reason})`:'');
+const score=d.suspicion_score;$('scoreText').textContent=score==null?'—':score.toFixed(3);
+$('scoreBar').style.width=(score==null?0:score*100)+'%';
+$('matches').innerHTML=(d.top5||[]).map(m=>`<div class="match"><span class="rank">#${m.rank}</span><div><b>${escapeHtml(m.name)}</b> <span class="small">${escapeHtml(m.generic||'')} ${escapeHtml(m.strength||'')}</span><div class="bar"><i style="width:${Math.max(0,m.similarity*100)}%"></i></div></div><b>${m.similarity.toFixed(3)}</b></div>`).join('')||'<p class="small">No matches.</p>';
+const s=d.scores||{},q=d.quality||{},det=d.detection||{};
+$('details').innerHTML=`<b>Visual risk</b><span>${s.visual_risk??'—'}</span><b>Print anomaly</b><span>${s.anomaly_score??'—'}</span><b>OCR mismatch</b><span>${s.ocr_mismatch??'—'}</span><b>Quality</b><span>${q.ok?'OK':'Issues: '+(q.issues||[]).join(', ')} · blur ${q.blur_variance} · glare ${q.glare_fraction}</span><b>Detection</b><span>${escapeHtml(det.method||'—')} · aligned crop 384×384×3</span><b>Latency</b><span>${d.latency_ms} ms</span>`;
+const ocr=d.ocr||{};$('ocrText').textContent=ocr.text||'No OCR text read.';const f=ocr.fields||{};
+$('ocrPills').innerHTML=[f.strength&&`Strength: ${f.strength}`,f.batch&&`Batch: ${f.batch}`,f.expiry&&`Expiry: ${f.expiry}`].filter(Boolean).map(x=>`<span class="pill">${escapeHtml(x)}</span>`).join('');
+$('result').scrollIntoView({behavior:'smooth',block:'start'});}
+$('enrolForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);
+const files=e.target.querySelector('[name=files]').files;
+if(files.length<1||files.length>5){$('enrolMsg').textContent=' Choose 1–5 photos.';return;}
+$('enrolBtn').disabled=true;$('enrolMsg').textContent=' Enrolling… free server can take ~1 minute';
+try{const r=await fetch(API+'/enrol',{method:'POST',body:fd});const d=await r.json();
+if(!r.ok)throw new Error(d.detail||'Enrolment failed');
+$('enrolMsg').textContent=` Enrolled ${d.enrolled.name} (${d.products_enrolled} products).`;e.target.reset();await refresh();}
+catch(err){$('enrolMsg').textContent=' '+err.message}$('enrolBtn').disabled=false;};
 refresh();
-
-/* ---------- presentation layer (marquee, pipeline, motion) ---------- */
-(function(){
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* red strip marquee (Magic UI Marquee) */
-  const seq='Medicine pack screening ✚ DINOv2 ✚ OCR verification ✚ 1,063 products ✚ ';
-  const half=Array(4).fill(`<span>${seq}</span>`).join('');
-  $('marqueeTrack').innerHTML=half+half;
-
-  const icons=[
-    '<path d="M4 14c2-1 4-1 6 0s4 1 6 0 3-1 4 0"/><path d="M12 3v10"/><path d="M8 9l4 4 4-4"/>',
-    '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16M9 9v11"/>',
-    '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
-    '<path d="M12 3l2.2 4.6L19 9l-3.5 3.4L16.4 17 12 14.8 7.6 17l.9-4.6L5 9l4.8-1.4z"/>',
-    '<path d="M5 4h11l3 3v13H5z"/><path d="M9 12h6M9 16h6"/>',
-    '<path d="M4 18V6M4 18h16"/><path d="M7 14l4-4 3 3 5-6"/>'
-  ];
-  const steps=[
-    ['Quality','Quality check','Blur and glare are measured first. A photo that cannot be trusted is flagged before any matching happens.'],
-    ['Alignment','Detection & alignment','The pack is located and warped to a standard 384×384 crop, so angle and distance stop mattering.'],
-    ['Embedding','DINOv2 embedding','A DINOv2 ViT-S/14 model turns the crop into a 384-d visual fingerprint, projected for prototype matching.'],
-    ['Matching','Prototype matching','Each product is the mean of its 1–5 reference embeddings. Cosine distance ranks the Top-5 catalogue matches.'],
-    ['Verification','OCR verification','RapidOCR reads the printed name, strength, batch and expiry, and checks them against the matched product.'],
-    ['Decision','Score fusion & decision','Visual risk, print anomaly, OCR mismatch and margin risk fuse into one suspicion score: no flag, refer, or do not sell.']
-  ];
-  $('pipelineGrid').innerHTML=steps.map((s,i)=>
-    `<article class="card reveal"><p class="cat"><span class="n">Step 0${i+1}</span> · ${s[0]}</p><div class="icon"><svg viewBox="0 0 24 24">${icons[i]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p></article>`
-  ).join('');
-
-  /* spotlight hover (Magic UI Spotlight Card) */
-  document.querySelectorAll('.card,.tool').forEach(card=>{
-    card.addEventListener('pointermove',e=>{
-      const r=card.getBoundingClientRect();
-      card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
-      card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
-    });
-  });
-
-  /* number tickers (Magic UI Number Ticker) */
-  const counters=document.querySelectorAll('[data-count]');
-  function runCounter(el){
-    const target=+el.dataset.count;
-    if(reduced){el.textContent=target.toLocaleString('en-US');return;}
-    const t0=performance.now(),dur=1300;
-    (function tick(t){
-      const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
-      el.textContent=Math.round(target*e).toLocaleString('en-US');
-      if(p<1)requestAnimationFrame(tick);
-    })(t0);
-  }
-  const cio=new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting){runCounter(e.target);cio.unobserve(e.target);}
-  }),{threshold:.4});
-  counters.forEach(el=>cio.observe(el));
-
-  /* scroll progress */
-  const bar=$('progress');
-  addEventListener('scroll',()=>{
-    const h=document.documentElement;
-    bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
-  },{passive:true});
-
-  /* reveals: Motion (motion.dev) Blur Fade if present, else IntersectionObserver */
-  const reveals=document.querySelectorAll('.reveal');
-  if(reduced||!('IntersectionObserver' in window)){
-    reveals.forEach(el=>el.classList.add('in'));
-  }else if(window.Motion&&Motion.inView){
-    reveals.forEach((el,i)=>{
-      Motion.inView(el,()=>{
-        Motion.animate(el,{opacity:[0,1],transform:['translateY(24px)','translateY(0)'],filter:['blur(6px)','blur(0px)']},
-          {duration:.8,delay:(i%3)*0.07,easing:[0.23,1,0.32,1]})
-          .finished.then(()=>el.classList.add('in')).catch(()=>el.classList.add('in'));
-      },{margin:'-8% 0px'});
-    });
-    /* safety: never leave content hidden */
-    setTimeout(()=>reveals.forEach(el=>el.classList.add('in')),4000);
-  }else{
-    const io=new IntersectionObserver(es=>es.forEach(e=>{
-      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
-    }),{threshold:.12});
-    reveals.forEach(el=>io.observe(el));
-  }
-
-  /* ---------- delight layer ---------- */
-  const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-
-  /* footer reverse marquee */
-  const fseq='Screen first <b>✚</b> Pharmacist decides <b>✚</b> Score is a signal <b>✚</b> Never proof of genuine <b>✚</b> ';
-  const fhalf=Array(4).fill(`<span>${fseq}</span>`).join('');
-  $('footMarquee').innerHTML=fhalf+fhalf;
-
-  /* hero crosshair + scanner tilt/parallax/glare */
-  const hero=document.querySelector('.hero'),scanner=$('scanner'),
-        frame=scanner.querySelector('.scan-frame'),
-        chips=[...scanner.querySelectorAll('.orbit-chip')],
-        depths=[10,16,22,13];
-  if(finePointer&&!reduced){
-    hero.addEventListener('pointermove',e=>{
-      const r=hero.getBoundingClientRect();
-      hero.querySelector('.crosshair-x').style.top=(e.clientY-r.top)+'px';
-      hero.querySelector('.crosshair-y').style.left=(e.clientX-r.left)+'px';
-      hero.classList.add('cross-on');
-    });
-    hero.addEventListener('pointerleave',()=>hero.classList.remove('cross-on'));
-    let raf=null;
-    scanner.addEventListener('pointermove',e=>{
-      const r=scanner.getBoundingClientRect();
-      const nx=(e.clientX-r.left)/r.width-.5, ny=(e.clientY-r.top)/r.height-.5;
-      if(raf)cancelAnimationFrame(raf);
-      raf=requestAnimationFrame(()=>{
-        scanner.classList.add('tilting');
-        frame.style.transition='transform .18s cubic-bezier(0.23,1,0.32,1)';
-        frame.style.transform=`rotateX(${(-ny*6).toFixed(2)}deg) rotateY(${(nx*6).toFixed(2)}deg)`;
-        frame.style.setProperty('--gx',((nx+.5)*100)+'%');
-        frame.style.setProperty('--gy',((ny+.5)*100)+'%');
-        chips.forEach((c,i)=>{
-          c.style.setProperty('--px',(-nx*depths[i]).toFixed(1)+'px');
-          c.style.setProperty('--py',(-ny*depths[i]).toFixed(1)+'px');
-        });
-      });
-    });
-    scanner.addEventListener('pointerleave',()=>{
-      scanner.classList.remove('tilting');
-      frame.style.transition='transform .7s cubic-bezier(0.23,1,0.32,1)';
-      frame.style.transform='rotateX(0deg) rotateY(0deg)';
-      chips.forEach(c=>{c.style.setProperty('--px','0px');c.style.setProperty('--py','0px');});
-    });
-  }
-
-  /* demo scan stamp (visual only, honest label) */
-  let scanTimers=[];
-  $('scanBtn').addEventListener('click',()=>{
-    scanTimers.forEach(clearTimeout);scanTimers=[];
-    scanner.classList.remove('scanning','stamp-fade');
-    void scanner.offsetWidth; /* restart animations */
-    scanner.classList.add('scanning');
-    scanTimers.push(setTimeout(()=>scanner.classList.add('stamp-fade'),3400));
-    scanTimers.push(setTimeout(()=>scanner.classList.remove('scanning','stamp-fade'),4100));
-  });
-
-  /* magnetic primary CTAs */
-  if(finePointer&&!reduced){
-    document.querySelectorAll('.magnetic').forEach(btn=>{
-      btn.addEventListener('pointermove',e=>{
-        const r=btn.getBoundingClientRect();
-        const dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2);
-        btn.style.setProperty('--mag-x',Math.max(-6,Math.min(6,dx*.18)).toFixed(1)+'px');
-        btn.style.setProperty('--mag-y',Math.max(-4,Math.min(4,dy*.28)).toFixed(1)+'px');
-      });
-      btn.addEventListener('pointerleave',()=>{
-        btn.style.setProperty('--mag-x','0px');btn.style.setProperty('--mag-y','0px');
-      });
-    });
-  }
-
-  /* dock magnification + active section dot */
-  const dock=$('dock'),dockItems=[...dock.querySelectorAll('a')];
-  if(finePointer&&!reduced){
-    dock.addEventListener('pointermove',e=>{
-      dockItems.forEach(a=>{
-        const r=a.getBoundingClientRect(),cx=r.left+r.width/2;
-        const d=Math.abs(e.clientX-cx);
-        const s=1+Math.max(0,1-d/110)*.32;
-        a.style.transform=`scale(${s.toFixed(3)})`;
-      });
-    });
-    dock.addEventListener('pointerleave',()=>dockItems.forEach(a=>a.style.transform=''));
-  }
-  const dockIO=new IntersectionObserver(es=>es.forEach(en=>{
-    if(en.isIntersecting){
-      dockItems.forEach(a=>a.classList.toggle('active',a.dataset.dock===en.target.id));
-    }
-  }),{rootMargin:'-38% 0px -52% 0px'});
-  ['tool','pipeline','catalogue-section','responsible'].forEach(id=>{
-    const el=$(id);if(el)dockIO.observe(el);
-  });
-
-  /* result decision stamp-in (observe existing render, logic untouched) */
-  const decisionEl=$('decision');
-  new MutationObserver(()=>{
-    if(decisionEl.textContent.trim()&&!decisionEl.classList.contains('stamp-in')){
-      decisionEl.classList.add('stamp-in');
-      setTimeout(()=>decisionEl.classList.remove('stamp-in'),650);
-    }
-  }).observe(decisionEl,{attributes:true,attributeFilter:['class'],childList:true,characterData:true,subtree:true});
+(function(){const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const seq='Medicine pack screening ✚ DINOv2 ✚ OCR verification ✚ 1,063 products ✚ Top-5 match ✚ ';
+const half=Array(3).fill(`<span>${seq}</span>`).join('');$('marqueeTrack').innerHTML=half+half;
+const icons=['<path d="M4 14c2-1 4-1 6 0s4 1 6 0 3-1 4 0"/><path d="M12 3v10"/><path d="M8 9l4 4 4-4"/>','<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16M9 9v11"/>','<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>','<path d="M12 3l2.2 4.6L19 9l-3.5 3.4L16.4 17 12 14.8 7.6 17l.9-4.6L5 9l4.8-1.4z"/>','<path d="M5 4h11l3 3v13H5z"/><path d="M9 12h6M9 16h6"/>','<path d="M4 18V6M4 18h16"/><path d="M7 14l4-4 3 3 5-6"/>'];
+const steps=[['Quality','Quality check','Blur and glare are measured first. A photo that cannot be trusted is flagged before any matching happens.'],['Alignment','Detection & alignment','The pack is located and warped to a standard 384×384 crop, so angle and distance stop mattering.'],['Embedding','DINOv2 embedding','A DINOv2 ViT-S/14 model turns the crop into a 384-d visual fingerprint, projected for prototype matching.'],['Matching','Prototype matching','Each product is the mean of its 1–5 reference embeddings. Cosine distance ranks the Top-5 catalogue matches.'],['Verification','OCR verification','RapidOCR reads the printed name, strength, batch and expiry, and checks them against the matched product.'],['Decision','Score fusion & decision','Visual risk, print anomaly, OCR mismatch and margin risk fuse into one suspicion score: no flag, refer, or do not sell.']];
+$('pipelineGrid').innerHTML=steps.map((s,i)=>`<article class="card reveal"><p class="cat">Step 0${i+1} · ${s[0]}</p><div class="icon"><svg viewBox="0 0 24 24">${icons[i]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p></article>`).join('');
+document.querySelectorAll('.card,.tool').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');}));
+document.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count;
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();
+if(reduced){el.textContent=t.toLocaleString('en-US');return;}const t0=performance.now();
+(function tick(n){const p=Math.min(1,(n-t0)/1300);el.textContent=Math.round(t*(1-Math.pow(1-p,3))).toLocaleString('en-US');if(p<1)requestAnimationFrame(tick);})(t0);}),{threshold:.4}).observe(el);});
+addEventListener('scroll',()=>{const h=document.documentElement;$('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')),900);
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,scanner=$('scanner'),frame=$('scanFrame');
+if(fine&&!reduced){scanner.addEventListener('pointermove',e=>{const r=scanner.getBoundingClientRect();
+const nx=(e.clientX-r.left)/r.width-.5,ny=(e.clientY-r.top)/r.height-.5;
+frame.style.transform=`rotateX(${(-ny*7).toFixed(2)}deg) rotateY(${(nx*7).toFixed(2)}deg)`;});
+scanner.addEventListener('pointerleave',()=>frame.style.transform='');}
+$('scanBtn').onclick=()=>{scanner.classList.remove('scanning');void scanner.offsetWidth;scanner.classList.add('scanning');
+setTimeout(()=>scanner.classList.remove('scanning'),3600);};
 })();
-</script>
-</body>
-</html>
+</script></body></html>
