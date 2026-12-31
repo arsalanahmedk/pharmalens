@@ -89,6 +89,20 @@ footer{padding:70px 0 10px;text-align:center}.big{font-family:Fraunces,Georgia,s
 @media(max-width:900px){.hero,.tool-grid,.resp-grid{grid-template-columns:1fr}.bento{grid-template-columns:1fr 1fr}nav.main{display:none}.stats{grid-template-columns:1fr 1fr}.hero{padding-top:44px}}
 @media(max-width:560px){.bento{grid-template-columns:1fr}.row{grid-template-columns:1fr}.health{display:none}.pack-name{font-size:34px}.chip-1{left:0}.chip-3{left:0}.tool{padding:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}}
+/* Glassmorphism theme (2026-12-31): frosted glass over a teal-green aurora. */
+:root{--bg:#dff3ec;--bg2:#cfe9f5;--panel:rgba(255,255,255,.42);--panel2:rgba(255,255,255,.34);--line:rgba(255,255,255,.65);--ink:#0d2b26;--mut:#2f554e;--green:#0b6e4f;--green2:#073d2c;--mint:#0e9f8a;--brass:#0e7c86;--brass2:#0a5e68;--shadow:0 18px 45px rgba(7,61,44,.18),inset 0 1px 0 rgba(255,255,255,.75)}
+body{background:radial-gradient(820px 520px at 88% -6%,rgba(34,211,238,.55),transparent 62%),radial-gradient(760px 540px at -12% 24%,rgba(52,211,153,.55),transparent 62%),radial-gradient(700px 520px at 55% 108%,rgba(14,165,183,.45),transparent 62%),linear-gradient(160deg,#e6f7ef,#cfeef7 55%,#d9f3e4);background-attachment:fixed}
+body:before{background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1.4px)}
+header,.tool,.stat,.card,.cat-panel,.resp,.badge,.chip,.health,.btn-ghost,.cat-item,.drop,.decision,.pill,.pack-lines span{background:rgba(255,255,255,.38);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.65);box-shadow:var(--shadow)}
+.scan-frame{background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.22));backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.7)}
+.pack{background:linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,255,255,.38));backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);border:1px solid rgba(255,255,255,.8)}
+input,select{background:rgba(255,255,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7)}
+.btn-primary{background:linear-gradient(135deg,rgba(11,110,79,.92),rgba(7,61,44,.92));backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.45)}
+.meter,.bar{background:rgba(255,255,255,.5)}
+.marquee{border-block-color:rgba(255,255,255,.6)}
+.scan-frame:before{background:conic-gradient(from 0deg,transparent 0 78%,rgba(14,159,138,.4) 86%,transparent 94%)}
+.scanline{background:var(--mint);box-shadow:0 0 18px rgba(14,159,138,.8)}
+@media(max-width:560px){header{backdrop-filter:blur(14px) saturate(150%)}.tool{padding:18px}}
 </style></head><body>
 <div id="progress"></div><div class="wrap" id="top">
 <header><a class="logo" href="#top"><img src="/static/logo.svg" alt="PharmaLens logo">Pharma<span>Lens</span></a>
@@ -191,8 +205,9 @@ $('seedBtn').textContent=`Demo catalogue loaded (${d.products_enrolled} products
 $('sampleBtn').onclick=async()=>{$('sampleBtn').disabled=true;$('sampleBtn').textContent='Loading sample…';
 const r=await fetch(API+'/demo/sample/0');setQuery(await r.blob(),'Demo sample: Novapain 500mg');
 $('sampleBtn').disabled=false;$('sampleBtn').textContent='Use a demo sample photo';};
-$('identifyBtn').onclick=async()=>{if(!queryBlob)return;$('identifyBtn').disabled=true;$('identifyBtn').textContent='Analysing… free server can take ~1 minute';
-const fd=new FormData();fd.append('file',queryBlob,'query.jpg');
+async function shrink(blob,maxEdge=1280){try{const bmp=await createImageBitmap(blob);const scale=Math.min(1,maxEdge/Math.max(bmp.width,bmp.height));if(scale>=1)return blob;const c=document.createElement('canvas');c.width=Math.round(bmp.width*scale);c.height=Math.round(bmp.height*scale);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',0.88))||blob;}catch(e){return blob;}}
+$('identifyBtn').onclick=async()=>{if(!queryBlob)return;$('identifyBtn').disabled=true;$('identifyBtn').textContent='Analysing…';
+const fd=new FormData();fd.append('file',await shrink(queryBlob),'query.jpg');
 try{const r=await fetch(API+'/identify',{method:'POST',body:fd});const d=await r.json();
 if(!r.ok)throw new Error(d.detail||'Identification failed');showResult(d);}catch(e){alert(e.message)}
 $('identifyBtn').disabled=false;$('identifyBtn').textContent='Identify pack';};
