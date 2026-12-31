@@ -13,7 +13,6 @@ from starlette.concurrency import run_in_threadpool
 
 from .catalogue import Catalogue
 from .demo_data import DEMO_PRODUCTS, make_pack
-from .ocr import warm_up as ocr_warm_up
 from .pipeline import load_rgb, simulate_counterfeit
 from .service import PharmaLensService
 import numpy as np
@@ -30,14 +29,14 @@ service = PharmaLensService(catalogue)
 
 
 def _warm_up() -> None:
-    """Pay model/session initialisation in the background at startup so
-    the first identify after a cold start does not.  Render free tier
-    still sleeps when idle; this only removes the per-request init cost
-    once the instance is awake."""
+    """Build the cached prototype matrix at startup (cheap, ~1 MB).
+
+    Deliberately no dummy model inference here: on the 512 MB free
+    instance, warm-up inference alongside the catalogue pushed the
+    process into restart loops (observed 502s).  Render free tier
+    still sleeps when idle."""
     try:
         catalogue._matrix()
-        catalogue.embedder.embed(np.full((384, 384, 3), 255, dtype=np.uint8))
-        ocr_warm_up()
     except Exception:
         pass
 
