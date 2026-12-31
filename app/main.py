@@ -9,8 +9,11 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from PIL import Image
 
+from starlette.concurrency import run_in_threadpool
+
 from .catalogue import Catalogue
 from .demo_data import DEMO_PRODUCTS, make_pack
+from .ocr import warm_up as ocr_warm_up
 from .pipeline import load_rgb, simulate_counterfeit
 from .service import PharmaLensService
 import numpy as np
@@ -24,6 +27,24 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 
 catalogue = Catalogue()
 service = PharmaLensService(catalogue)
+
+
+def _warm_up() -> None:
+    """Pay model/session initialisation in the background at startup so
+    the first identify after a cold start does not.  Render free tier
+    still sleeps when idle; this only removes the per-request init cost
+    once the instance is awake."""
+    try:
+        catalogue._matrix()
+        catalogue.embedder.embed(np.full((384, 384, 3), 255, dtype=np.uint8))
+        ocr_warm_up()
+    except Exception:
+        pass
+
+
+import threading
+
+threading.Thread(target=_warm_up, name="pharmalens-warmup", daemon=True).start()
 
 
 async def _read_images(files: list[UploadFile]):
@@ -96,7 +117,8 @@ async def identify(file: UploadFile = File(...)):
     if not catalogue.backend_matches and catalogue.products():
         raise HTTPException(409, "Catalogue was built with a different embedding backend; "
                                  "rebuild it with scripts/build_catalogue.py or re-enrol products.")
-    return JSONResponse(service.identify(images[0]))
+    # Blocking CPU work off the event loop, so /health stays responsive.
+    return JSONResponse(await run_in_threadpool(service.identify, images[0]))
 
 
 @app.delete("/catalogue/{product_id}")

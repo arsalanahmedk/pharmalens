@@ -10,6 +10,17 @@ _ENGINE = None
 _ENGINE_TRIED = False
 
 
+def warm_up() -> None:
+    """Load OCR models + run one tiny pass so the first real request
+    does not pay engine initialisation."""
+    eng = _engine()
+    if eng is not None:
+        try:
+            eng(np.full((64, 256, 3), 255, dtype=np.uint8), use_cls=False)
+        except Exception:
+            pass
+
+
 def _engine():
     """RapidOCR (PaddleOCR-family ONNX models). Optional TrOCR is documented."""
     global _ENGINE, _ENGINE_TRIED
@@ -39,7 +50,9 @@ def run_ocr(rgb: np.ndarray) -> dict:
     lab[:, :, 0] = clahe.apply(lab[:, :, 0])
     img = cv2.cvtColor(lab, cv2.COLOR_Lab2RGB)
     try:
-        result, _ = eng(cv2.cvtColor(img, cv2.COLOR_RGB2BGR))
+        # use_cls=False skips the angle-classifier model: aligned crops are
+        # already upright, and it was ~40% of OCR time for identical text.
+        result, _ = eng(cv2.cvtColor(img, cv2.COLOR_RGB2BGR), use_cls=False)
     except Exception:
         return {"available": False, "engine": "rapidocr-onnx", "lines": [], "text": ""}
     lines = []

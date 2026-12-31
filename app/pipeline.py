@@ -12,10 +12,25 @@ ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "models"
 
 
+MAX_EDGE = 1280
+
+
 def load_rgb(data: bytes) -> np.ndarray:
-    """Decode an uploaded photo, fix EXIF orientation, drop all metadata."""
+    """Decode an uploaded photo, fix EXIF orientation, drop all metadata.
+
+    Phone photos can be 4000px+; nothing downstream needs more than
+    MAX_EDGE (alignment warps to 384, OCR reads the aligned crop), so
+    downscale during decode.  JPEG draft mode decodes at reduced size
+    directly, which is the single biggest saving on a small CPU.
+    """
     with Image.open(io.BytesIO(data)) as im:
+        try:
+            im.draft("RGB", (1024, 1024))
+        except Exception:
+            pass
         im = ImageOps.exif_transpose(im).convert("RGB")
+        if max(im.size) > MAX_EDGE:
+            im.thumbnail((MAX_EDGE, MAX_EDGE), Image.BILINEAR)
         return np.asarray(im, dtype=np.uint8)
 
 

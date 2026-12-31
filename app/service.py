@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import io
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 from PIL import Image
@@ -12,6 +13,9 @@ from .features import print_distance, print_features
 from .fusion import decide, knn_risk, load_fusion, margin_risk, suspicion, visual_risk
 from .ocr import extract_fields, field_verification, run_ocr
 from .pipeline import detect_and_align, quality_check
+
+
+_POOL = ThreadPoolExecutor(max_workers=2, thread_name_prefix="pharmalens-ocr")
 
 
 def _thumb_b64(rgb: np.ndarray, size: int = 320) -> str:
@@ -32,10 +36,16 @@ class PharmaLensService:
         started = time.perf_counter()
         quality = quality_check(rgb)
         aligned, detection = detect_and_align(rgb)
+        # OCR and embedding are independent ONNX branches; run them in
+        # parallel (both release the GIL) instead of back to back.
+        ocr_future = None
+        if run_ocr_branch:
+            ocr_future = _POOL.submit(run_ocr, aligned)
         embedding = self.catalogue.embedder.embed(aligned)
         matches = self.catalogue.match(embedding, top_k=5)
+        print_feat = print_features(aligned)
 
-        ocr = run_ocr(aligned) if run_ocr_branch else {
+        ocr = ocr_future.result() if ocr_future is not None else {
             "available": False, "engine": None, "lines": [], "text": ""}
         fields = extract_fields(ocr["text"])
 
@@ -56,7 +66,7 @@ class PharmaLensService:
         margin = top["similarity"] - second_sim
         product = top["product"]
         ref_prints = [np.asarray(p, dtype=np.float32) for p in product.get("reference_prints", [])]
-        anomaly = print_distance(print_features(aligned), ref_prints)
+        anomaly = print_distance(print_feat, ref_prints)
         ref_embs = [np.asarray(e, dtype=np.float32)
                     for e in product.get("reference_embeddings", [])]
         nearest_ref = max((float(np.dot(embedding, e)) for e in ref_embs),

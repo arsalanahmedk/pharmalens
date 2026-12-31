@@ -28,6 +28,7 @@ class Catalogue:
         self.embedder = embedder or Embedder()
         self.lock = threading.Lock()
         self.data: dict = {"version": 1, "embedding_backend": self.embedder.backend_id, "products": []}
+        self._proto_matrix: np.ndarray | None = None
         self.load()
 
     def load(self) -> None:
@@ -40,6 +41,7 @@ class Catalogue:
                 pass
 
     def save(self) -> None:
+        self._proto_matrix = None
         self.path.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.path.with_suffix(".tmp.json")
         tmp.write_text(json.dumps(self.data), encoding="utf-8")
@@ -107,11 +109,28 @@ class Catalogue:
                 return True
             return False
 
+    def _matrix(self) -> np.ndarray:
+        """Cached L2-normalised prototype matrix (products x 256).
+
+        Rebuilt only when the catalogue changes; matching is then one
+        matrix-vector product instead of 1,063 Python-level conversions.
+        """
+        products = self.products()
+        if self._proto_matrix is None or len(self._proto_matrix) != len(products):
+            if products:
+                mat = np.asarray([p["prototype"] for p in products], dtype=np.float32)
+                norms = np.linalg.norm(mat, axis=1, keepdims=True)
+                self._proto_matrix = mat / np.maximum(norms, 1e-12)
+            else:
+                self._proto_matrix = np.empty((0, 256), dtype=np.float32)
+        return self._proto_matrix
+
     def match(self, query_embedding: np.ndarray, top_k: int = 5) -> list[dict]:
-        scored = []
-        for p in self.products():
-            proto = np.asarray(p["prototype"], dtype=np.float32)
-            sim = float(np.dot(l2(query_embedding), l2(proto)))
-            scored.append({"product": p, "similarity": sim})
-        scored.sort(key=lambda r: r["similarity"], reverse=True)
-        return scored[:top_k]
+        products = self.products()
+        if not products:
+            return []
+        sims = self._matrix() @ l2(query_embedding)
+        k = min(top_k, len(products))
+        idx = np.argpartition(-sims, k - 1)[:k]
+        idx = idx[np.argsort(-sims[idx])]
+        return [{"product": products[i], "similarity": float(sims[i])} for i in idx]
